@@ -59,7 +59,7 @@
         <a href="#faq">FAQ</a>
         <a class="nav-call" href="tel:+923000000000">
           <svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg>
-          +92 300 0000000
+          <span data-phone>+92 300 0000000</span>
         </a>
       </nav>
 
@@ -79,7 +79,7 @@
         <div class="hero">
           <div class="hero-copy">
             <p class="eyebrow"><span class="dot"></span> Karachi's monthly rental garage</p>
-            <h1>A car for the <em>month</em>,<br />without the commitment.</h1>
+            <h1>A ride for the <em>month</em>,<br />without the commitment.</h1>
             <p class="hero-lede">
               Sedans, SUVs, vans and bikes delivered across Karachi. One flat monthly
               rate, a refundable deposit, and no surprise charges.
@@ -120,7 +120,7 @@
             </form>
             <p class="hero-note">
               <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
-              No credit card needed · Free delivery in DHA, Clifton &amp; Gulshan
+              No credit card needed · Free delivery in our core Karachi zones
             </p>
           </div>
 
@@ -129,7 +129,7 @@
             <div class="hero-card" id="hero-feature"></div>
             <div class="float-chip float-chip--one">
               <span class="chip-icon"><svg class="icon"><use href="#i-shield"></use></svg></span>
-              <span><strong>Fully insured</strong><small>Serviced every 5,000 km</small></span>
+              <span><strong>Fully insured</strong><small>Serviced in-house</small></span>
             </div>
             <div class="float-chip float-chip--two">
               <span class="chip-icon chip-icon--amber"><svg class="icon"><use href="#i-calendar"></use></svg></span>
@@ -140,10 +140,10 @@
         </div>
 
         <div class="stats-strip" aria-label="Business highlights">
-          <div class="stat"><strong>14</strong><span>vehicles in the fleet</span></div>
-          <div class="stat"><strong>5</strong><span>categories to choose from</span></div>
-          <div class="stat"><strong>4.9<span class="star">★</span></strong><span>average customer rating</span></div>
-          <div class="stat"><strong>24/7</strong><span>roadside support</span></div>
+          <div class="stat"><strong id="stat-count">14</strong><span>vehicles in the fleet</span></div>
+          <div class="stat"><strong id="stat-categories">5</strong><span>categories to choose from</span></div>
+          <div class="stat"><strong>Free</strong><span>delivery in core zones</span></div>
+          <div class="stat"><strong>7 days</strong><span>support a week, 9 am – 9 pm</span></div>
         </div>
       </div>
     </section>
@@ -156,8 +156,8 @@
             <p class="eyebrow eyebrow--dark">The fleet</p>
             <h2>Pick your ride for the month</h2>
             <p class="section-lede">
-              Every vehicle is current-model, air-conditioned and maintained by our
-              own workshop. Rates are per month and include routine servicing.
+              Every car and van is air-conditioned, and the whole fleet is maintained
+              by our own workshop. Rates are per month and include routine servicing.
             </p>
           </div>
           <div class="fleet-meta">
@@ -215,7 +215,7 @@
         <div class="section-head section-head--center">
           <p class="eyebrow eyebrow--dark">How it works</p>
           <h2>Three steps to your keys</h2>
-          <p class="section-lede">Reserve online in a couple of minutes. We confirm availability on WhatsApp and deliver the car washed and fuelled.</p>
+          <p class="section-lede">Reserve online in a couple of minutes. We confirm availability on WhatsApp and deliver the vehicle clean and fuelled.</p>
         </div>
         <div class="steps-grid">
           <article class="step-card">
@@ -234,7 +234,7 @@
             <span class="step-number">03</span>
             <span class="step-icon"><svg class="icon"><use href="#i-key"></use></svg></span>
             <h3>Get the keys</h3>
-            <p>We deliver to your door anywhere in Karachi. Pay the first month plus deposit, inspect the car with us, and drive.</p>
+            <p>We deliver to your door anywhere in Karachi. Pay the first month plus deposit, inspect the vehicle with us, and drive.</p>
           </article>
         </div>
       </div>
@@ -252,7 +252,7 @@
           </p>
           <ul class="check-list">
             <li><svg class="icon"><use href="#i-check"></use></svg> One invoice per month, no hidden admin fees</li>
-            <li><svg class="icon"><use href="#i-check"></use></svg> Vehicles under five years old, serviced in-house</li>
+            <li><svg class="icon"><use href="#i-check"></use></svg> Late-model vehicles, serviced in-house</li>
             <li><svg class="icon"><use href="#i-check"></use></svg> Swap or upgrade mid-rental when your plans change</li>
             <li><svg class="icon"><use href="#i-check"></use></svg> Replacement vehicle if yours is off the road</li>
           </ul>
@@ -319,48 +319,6 @@
       </div>
     </section>
 
-    <!-- TESTIMONIALS -->
-    <section class="section testimonials-section">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow eyebrow--dark">From our customers</p>
-            <h2>Monthly rentals, real Karachi stories</h2>
-          </div>
-          <div class="rating-summary">
-            <span class="stars" aria-label="4.9 out of 5 stars">★★★★★</span>
-            <span>4.9 · 180+ rentals</span>
-          </div>
-        </div>
-        <div class="testimonial-grid">
-          <article class="testimonial-card">
-            <span class="stars">★★★★★</span>
-            <blockquote>"I needed a car for three months while mine was on order. The Corolla arrived on time, spotless, and the monthly invoice was exactly what they quoted."</blockquote>
-            <div class="person">
-              <span class="avatar" style="--avatar:#176b5b">AR</span>
-              <span><strong>Ali Raza</strong><small>Clifton · 3-month rental</small></span>
-            </div>
-          </article>
-          <article class="testimonial-card">
-            <span class="stars">★★★★★</span>
-            <blockquote>"We booked a Hiace for staff transport. The driver was professional, the AC worked in June, and extending by a month took one WhatsApp message."</blockquote>
-            <div class="person">
-              <span class="avatar" style="--avatar:#c9852a">SM</span>
-              <span><strong>Sana Malik</strong><small>PECHS · Hiace monthly</small></span>
-            </div>
-          </article>
-          <article class="testimonial-card">
-            <span class="stars">★★★★★</span>
-            <blockquote>"Much easier than a daily rental. No queue at the counter, no surprise charges at return. The deposit came back within two days."</blockquote>
-            <div class="person">
-              <span class="avatar" style="--avatar:#2f6fb3">HK</span>
-              <span><strong>Hamza Khan</strong><small>DHA Phase 6 · Alto</small></span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <!-- FAQ -->
     <section class="section faq-section" id="faq">
       <div class="container faq-grid">
@@ -383,7 +341,7 @@
           </details>
           <details class="faq-item">
             <summary>What documents do I need?<span class="faq-icon"><svg class="icon"><use href="#i-plus"></use></svg></span></summary>
-            <p>A copy of your CNIC, your driving licence for self-drive, and one reference contact. Corporate rentals can be booked on company letterhead.</p>
+            <p>A copy of your CNIC, a valid Pakistani driving licence (motorcycle licence for bikes) for self-drive, and one reference contact. Corporate rentals can be booked on company letterhead.</p>
           </details>
           <details class="faq-item">
             <summary>Is fuel included in the monthly rate?<span class="faq-icon"><svg class="icon"><use href="#i-plus"></use></svg></span></summary>
@@ -395,7 +353,7 @@
           </details>
           <details class="faq-item">
             <summary>What happens in an accident or breakdown?<span class="faq-icon"><svg class="icon"><use href="#i-plus"></use></svg></span></summary>
-            <p>Call our 24/7 support line. We arrange a replacement vehicle and handle the insurance process. Please do not authorise repairs yourself.</p>
+            <p>Call our support line (9 am – 9 pm, seven days a week). We arrange a replacement vehicle and handle the insurance process. Please do not authorise repairs yourself.</p>
           </details>
         </div>
       </div>
@@ -460,7 +418,7 @@
       </div>
     </div>
     <div class="container footer-bottom">
-      <p>© <span id="year">2026</span> Karachi Drive Rentals. Demo site — update the contact details in <code>js/app.js</code> before going live.</p>
+      <p>© <span id="year">2026</span> Karachi Drive Rentals. All rights reserved.</p>
       <p class="footer-fine">Rates in PKR. Terms apply. <a href="credits.html">Photo credits</a></p>
     </div>
   </footer>
@@ -485,7 +443,7 @@
             </div>
             <button class="btn btn-primary" id="details-book">Reserve this vehicle <svg class="icon"><use href="#i-arrow"></use></svg></button>
           </div>
-          <p class="detail-note"><svg class="icon"><use href="#i-shield"></use></svg> Includes servicing, insurance and 24/7 roadside support.</p>
+          <p class="detail-note"><svg class="icon"><use href="#i-shield"></use></svg> Includes servicing, insurance and roadside support.</p>
         </div>
       </div>
     </div>
@@ -586,7 +544,7 @@
           <span class="success-icon"><svg class="icon"><use href="#i-check"></use></svg></span>
           <p class="eyebrow eyebrow--dark">Reservation ready</p>
           <h2>You're almost booked, <span id="success-name">friend</span>.</h2>
-          <p class="success-lede">Your details are ready to send. Tap the WhatsApp button below to confirm availability and delivery with us.</p>
+          <p class="success-lede">Your details are ready. Send them to us on WhatsApp to confirm availability and arrange delivery.</p>
           <div class="success-ticket" id="success-ticket"></div>
           <div class="success-actions">
             <a class="btn btn-primary" id="success-whatsapp" href="https://wa.me/923000000000" target="_blank" rel="noopener">Send on WhatsApp <svg class="icon"><use href="#i-arrow"></use></svg></a>

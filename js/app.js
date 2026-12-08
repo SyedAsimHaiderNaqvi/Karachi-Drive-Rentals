@@ -18,6 +18,12 @@
 
   const pkr = (value) => `Rs ${Number(value || 0).toLocaleString("en-PK")}`;
 
+  const isBike = (vehicle) => vehicle.category === "Motorbike";
+  const seatLabel = (vehicle) =>
+    isBike(vehicle) ? `${vehicle.seats} riders` : `${vehicle.seats} seats`;
+  const comfortSpec = (vehicle) =>
+    isBike(vehicle) ? ["spark", "Helmet included"] : ["snow", "Air-conditioned"];
+
   const escapeHtml = (value) =>
     String(value ?? "").replace(/[&<>"']/g, (char) => ({
       "&": "&amp;",
@@ -192,12 +198,11 @@
   const cardHtml = (vehicle, index) => {
     const isFav = state.favourites.has(vehicle.id);
     const unavailable = vehicle.status === "Maintenance";
-    const rating = vehicle.popular ? "4.9" : "4.8";
     const specs = [
-      ["seat", `${vehicle.seats} seats`],
+      ["seat", seatLabel(vehicle)],
       ["gear", vehicle.transmission],
       ["fuel", vehicle.fuel],
-      ["snow", "Air-conditioned"],
+      comfortSpec(vehicle),
     ]
       .map(
         ([ic, label]) => `<li class="spec">${icon(ic)}<span>${escapeHtml(label)}</span></li>`
@@ -209,7 +214,7 @@
         <div class="car-media" style="--accent:${escapeHtml(vehicle.accent)}">
           ${unavailable ? '<span class="unavailable-tag">In maintenance</span>' : ""}
           <div class="car-badges">
-            ${vehicle.popular ? '<span class="badge badge--popular">Most booked</span>' : `<span class="badge badge--muted">${escapeHtml(vehicle.category)}</span>`}
+            ${vehicle.popular ? '<span class="badge badge--popular">Popular pick</span>' : `<span class="badge badge--muted">${escapeHtml(vehicle.category)}</span>`}
             <span class="badge">${escapeHtml(vehicle.transmission)}</span>
           </div>
           <button class="car-fav ${isFav ? "is-fav" : ""}" data-action="fav" aria-label="${isFav ? "Remove from" : "Save to"} shortlist" aria-pressed="${isFav}">
@@ -224,7 +229,6 @@
               <p class="car-cat">${escapeHtml(vehicle.category)}</p>
               <h3 class="car-title"><button class="link-details" data-action="details" style="font:inherit;color:inherit;text-decoration:none;text-align:left">${escapeHtml(vehicle.name)}</button></h3>
             </div>
-            <span class="car-rating">${icon("star")} ${rating}</span>
           </div>
           <ul class="car-specs">${specs}</ul>
           <div class="car-bottom">
@@ -250,6 +254,13 @@
         ? `${state.vehicles.length} vehicles in the fleet`
         : `${list.length} of ${state.vehicles.length} vehicles`;
 
+    const statCount = $("#stat-count");
+    if (statCount) statCount.textContent = state.vehicles.length;
+    const statCategories = $("#stat-categories");
+    if (statCategories) {
+      statCategories.textContent = new Set(state.vehicles.map((vehicle) => vehicle.category)).size;
+    }
+
     $$("#filter-chips .chip").forEach((chip) => {
       const category = chip.dataset.category;
       const count =
@@ -266,8 +277,7 @@
     if (!vehicle) return;
     els.heroFeature.innerHTML = `
       <div class="hero-card-head">
-        <span class="hero-tag">Most booked</span>
-        <span class="hero-rating"><b>★ 4.9</b> · 180+ rentals</span>
+        <span class="hero-tag">Popular pick</span>
       </div>
       <div class="hero-card-art">${window.vehicleArt(vehicle, {
         loading: "eager",
@@ -276,7 +286,7 @@
       })}</div>
       <div class="hero-card-info">
         <div>
-          <span class="hero-card-cat">${escapeHtml(vehicle.category)} · ${vehicle.seats} seats</span>
+          <span class="hero-card-cat">${escapeHtml(vehicle.category)} · ${seatLabel(vehicle)}</span>
           <h3>${escapeHtml(vehicle.shortName)}</h3>
         </div>
         <div class="hero-card-price">${pkr(vehicle.monthlyRate)}<small>per month</small></div>
@@ -312,10 +322,10 @@
     els.detailsTitle.textContent = vehicle.name;
     els.detailsDesc.textContent = vehicle.description;
     els.detailsSpecs.innerHTML = [
-      ["seat", `${vehicle.seats} seats`],
+      ["seat", seatLabel(vehicle)],
       ["gear", `${vehicle.transmission} transmission`],
       ["fuel", `${vehicle.fuel} engine`],
-      ["snow", "Air-conditioned"],
+      comfortSpec(vehicle),
       ["shield", "Insured & serviced"],
       ["pin", "Karachi-wide delivery"],
     ]
@@ -369,7 +379,7 @@
       })}</div>
       <p class="summary-cat">${escapeHtml(vehicle.category)} · ${vehicle.year}</p>
       <h3 class="summary-name">${escapeHtml(vehicle.name)}</h3>
-      <p class="summary-meta">${vehicle.seats} seats · ${escapeHtml(vehicle.transmission)} · ${escapeHtml(vehicle.fuel)}</p>
+      <p class="summary-meta">${seatLabel(vehicle)} · ${escapeHtml(vehicle.transmission)} · ${escapeHtml(vehicle.fuel)}</p>
       <div class="summary-rows">
         <div class="summary-row"><span>Pickup</span><span>${fmtDate(figures.start)}</span></div>
         <div class="summary-row"><span>Return</span><span>${fmtDate(figures.end)}</span></div>
