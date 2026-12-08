@@ -217,6 +217,7 @@ window.VEHICLES = [
     "deposit": 85000,
     "registration": "BLN-1125",
     "accent": "#f0f2f1",
+    "photoVersion": 2,
     "popular": false,
     "features": ["7 seats", "Air conditioning", "Sliding doors", "Roof carrier ready", "Budget friendly"],
     "description": "No-frills, honest transport for tight monthly budgets. A dependable choice for shop stock runs and family errands."

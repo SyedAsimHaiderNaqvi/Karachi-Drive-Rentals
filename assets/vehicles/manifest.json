@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-07T17:42:54",
+  "generated": "2026-12-08T19:36:22",
   "quality": 82,
   "widths": [
     480,
@@ -295,26 +295,26 @@
     "bolan": {
       "name": "Suzuki Bolan",
       "photo": {
-        "direct_url": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Maruti_Omni_in_India.jpg",
-        "page_url": "https://commons.wikimedia.org/wiki/File:Maruti_Omni_in_India.jpg",
-        "author": "John Tejas",
-        "license": "CC BY-SA 4.0",
-        "attribution": "John Tejas — CC BY-SA 4.0",
+        "direct_url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Suzuki_Carry_ST-90_1980.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Suzuki_Carry_ST-90_1980.jpg",
+        "author": "RL GNZLZ",
+        "license": "CC BY-SA 2.0",
+        "attribution": "RL GNZLZ — CC BY-SA 2.0",
         "pakistani_context": false,
-        "match_note": "Suzuki Bolan is a rebadged Suzuki/Maruti Omni; this is a first-gen Omni (India)."
+        "match_note": "Suzuki Carry ST90 van — the model Pak Suzuki sold as the Bolan (1980, Chile)."
       },
       "files": [
         {
           "width": 480,
-          "height": 360,
+          "height": 324,
           "path": "assets/vehicles/480/bolan.webp",
-          "bytes": 51668
+          "bytes": 29314
         },
         {
           "width": 960,
-          "height": 720,
+          "height": 648,
           "path": "assets/vehicles/960/bolan.webp",
-          "bytes": 233128
+          "bytes": 91498
         }
       ]
     },

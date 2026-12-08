@@ -141,14 +141,16 @@
   /**
    * Responsive photo markup for a vehicle.
    *
-   * Photos are pre-generated at 480w and 960w as WebP by
-   * tools/fetch_vehicle_photos.py. Callers can override the `sizes`
-   * attribute and eager/lazy loading where they know the layout.
+   * Photos are pre-generated at 480w and 960w as WebP. Add a `photoVersion`
+   * to a vehicle entry to bust caches when its image changes. Callers can
+   * override the `sizes` attribute and eager/lazy loading where they know the
+   * layout.
    */
   window.vehicleArt = function (vehicle, options = {}) {
     const id = escapeAttr(vehicle.id);
-    const src = `assets/vehicles/480/${id}.webp`;
-    const srcset = `${src} 480w, assets/vehicles/960/${id}.webp 960w`;
+    const version = vehicle.photoVersion ? `?v=${encodeURIComponent(vehicle.photoVersion)}` : "";
+    const src = `assets/vehicles/480/${id}.webp${version}`;
+    const srcset = `${src} 480w, assets/vehicles/960/${id}.webp${version} 960w`;
     const sizes =
       options.sizes || "(max-width: 640px) 100vw, (max-width: 1080px) 50vw, 33vw";
     const loading = options.loading || "lazy";
