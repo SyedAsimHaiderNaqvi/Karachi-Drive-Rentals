@@ -1,0 +1,327 @@
+{
+  "notes": "Researched 2026-12-07. All direct_url values verified as HTTP 200 image/jpeg. Wikimedia Commons has very little modern Pakistani-market photography, so all but the Honda CD 70 use a clean photo of the same model and generation from another market. Verify each license before commercial launch and keep credits.html in sync.",
+  "vehicles": {
+    "corolla-altis": {
+      "name": "Toyota Corolla Altis 1.6",
+      "primary": {
+        "direct_url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/2022_Toyota_Corolla_Altis_1.8G_Prestige_front.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:2022_Toyota_Corolla_Altis_1.8G_Prestige_front.jpg",
+        "author": "LuvsMG481",
+        "license": "CC BY-SA 4.0",
+        "width": 5704,
+        "height": 3076,
+        "pakistani_context": false,
+        "match_note": "Same E210-generation Corolla Altis sedan as the 2024 car (Malaysia, pre-facelift)."
+      },
+      "fallback": {
+        "direct_url": "https://upload.wikimedia.org/wikipedia/commons/5/50/2021_Toyota_Corolla_Altis_1.8_red_front_view_in_Brunei.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:2021_Toyota_Corolla_Altis_1.8_red_front_view_in_Brunei.jpg",
+        "author": "AIMHO'S REBELLION 8490s",
+        "license": "CC BY-SA 4.0",
+        "width": 4160,
+        "height": 3120,
+        "pakistani_context": false,
+        "match_note": "E210 Altis, front view, Brunei."
+      }
+    },
+    "toyota-yaris": {
+      "name": "Toyota Yaris 1.5 AT",
+      "primary": {
+        "direct_url": "https://upload.wikimedia.org/wikipedia/commons/a/a0/2017_Toyota_Yaris_ATIV_1.2_G_Front.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:2017_Toyota_Yaris_ATIV_1.2_G_Front.jpg",
+        "author": "M.rJirapat",
+        "license": "CC BY-SA 4.0",
+        "width": 3264,
+        "height": 2448,
+        "pakistani_context": false,
+        "match_note": "XP150-based Yaris sedan, same body family as the Pakistani Yaris (Thailand)."
+      },
+      "fallback": {
+        "direct_url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/TOYOTA_YARIS_L_SEDAN_%28XP150%29_China.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:TOYOTA_YARIS_L_SEDAN_(XP150)_China.jpg",
+        "author": "Dinkun Chen",
+        "license": "CC BY-SA 4.0",
+        "width": 4963,
+        "height": 2888,
+        "pakistani_context": false,
+        "match_note": "XP150 Yaris sedan, Chinese-market Yaris L."
+      }
+    },
+    "honda-civic": {
+      "name": "Honda Civic Oriel 1.8",
+      "primary": {
+        "direct_url": "https://upload.wikimedia.org/wikipedia/commons/2/23/2022_Honda_Civic_LX_Sedan%2C_front_right%2C_11-02-2022.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:2022_Honda_Civic_LX_Sedan,_front_right,_11-02-2022.jpg",
+        "author": "MercurySable99",
+        "license": "CC BY-SA 4.0",
+        "width": 4589,
+        "height": 2642,
+        "pakistani_context": false,
+        "match_note": "11th-generation Civic sedan, same generation as the 2024 Civic Oriel (US spec)."
+      },
+      "fallback": {
+        "direct_url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Honda_Civic_sedan_RS_parked_in_Paxi_Barbershop_%E2%80%93_Jambi_City%2C_JA.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Honda_Civic_sedan_RS_parked_in_Paxi_Barbershop_%E2%80%93_Jambi_City,_JA.jpg",
+        "author": "Firzafp",
+        "license": "CC BY 4.0",
+        "width": 1535,
+        "height": 960,
+        "pakistani_context": false,
+        "match_note": "11th-generation Civic RS sedan, Indonesian spec."
+      }
+    },
+    "alto-vxl": {
+      "name": "Suzuki Alto VXL AGS",
+      "primary": {
+        "direct_url": "https://upload.wikimedia.org/wikipedia/commons/9/97/2021-2025_Suzuki_Alto_L.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:2021-2025_Suzuki_Alto_L.jpg",
+        "author": "TTTNIS",
+        "license": "CC0 1.0 Universal (public domain dedication)",
+        "width": 5364,
+        "height": 2722,
+        "pakistani_context": false,
+        "match_note": "JDM Alto HA36, the same body Pak Suzuki sells as Alto VXL (Japan)."
+      },
+      "fallback": {
+        "direct_url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/2018-2020_Suzuki_Alto_X.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:2018-2020_Suzuki_Alto_X.jpg",
+        "author": "TTTNIS",
+        "license": "CC0 1.0 Universal (public domain dedication)",
+        "width": 4033,
+        "height": 2015,
+        "pakistani_context": false,
+        "match_note": "HA36 Alto X pre-facelift, same generation."
+      }
+    },
+    "cultus-vxl": {
+      "name": "Suzuki Cultus VXL AGS",
+      "primary": {
+        "direct_url": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Suzuki_Celerio_%282nd_generation%29_IMG_4250.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Suzuki_Celerio_(2nd_generation)_IMG_4250.jpg",
+        "author": "Alexander Migl",
+        "license": "CC BY-SA 4.0",
+        "width": 4709,
+        "height": 3225,
+        "pakistani_context": false,
+        "match_note": "Pakistani Cultus is the Celerio-based hatch; this is a 2nd-gen Celerio (Germany)."
+      },
+      "fallback": {
+        "direct_url": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Suzuki_Celerio_1.0_GL_2025.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Suzuki_Celerio_1.0_GL_2025.jpg",
+        "author": "Captainmorlypogi1959",
+        "license": "CC BY-SA 4.0",
+        "width": 8160,
+        "height": 6120,
+        "pakistani_context": false,
+        "match_note": "2nd-gen Celerio/Cultus, Philippine-spec GL."
+      }
+    },
+    "fortuner-legender": {
+      "name": "Toyota Fortuner Legender",
+      "primary": {
+        "direct_url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Toyota_Fortuner_4x4_Legender_2023_%283%29.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Toyota_Fortuner_4x4_Legender_2023_(3).jpg",
+        "author": "Captainmorlypogi1959",
+        "license": "CC BY-SA 4.0",
+        "width": 5760,
+        "height": 4312,
+        "pakistani_context": false,
+        "match_note": "AN160 Fortuner Legender facelift, identical body to the Pakistani Legender (Philippines)."
+      },
+      "fallback": {
+        "direct_url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Toyota_Fortuner_GUN166_Legender_2.8_Q_4x2_Gray_Metallic_01.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Toyota_Fortuner_GUN166_Legender_2.8_Q_4x2_Gray_Metallic_01.jpg",
+        "author": "Ethan Llamas",
+        "license": "CC BY-SA 4.0",
+        "width": 5028,
+        "height": 3232,
+        "pakistani_context": false,
+        "match_note": "Legender 2.8 Q 4x2 in Gray Metallic (Philippines)."
+      }
+    },
+    "prado-tx": {
+      "name": "Toyota Land Cruiser Prado TX",
+      "primary": {
+        "direct_url": "https://upload.wikimedia.org/wikipedia/commons/3/36/Toyota_LAND_CRUISER_PRADO_TX_%28CBA-TRJ150W-GKTEK%29_front.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Toyota_LAND_CRUISER_PRADO_TX_(CBA-TRJ150W-GKTEK)_front.jpg",
+        "author": "Tokumeigakarinoaoshima",
+        "license": "CC BY-SA 4.0",
+        "width": 2560,
+        "height": 1920,
+        "pakistani_context": false,
+        "match_note": "Exact J150 Prado TX (TRJ150W) trim as sold in Pakistan (Japan)."
+      },
+      "fallback": {
+        "direct_url": "https://upload.wikimedia.org/wikipedia/commons/2/25/TOYOTA_LAND_CRUISER_PRADO_%28J150%29_China_%2868%29.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:TOYOTA_LAND_CRUISER_PRADO_(J150)_China_(68).jpg",
+        "author": "Dinkun Chen",
+        "license": "CC BY-SA 4.0",
+        "width": 7113,
+        "height": 4612,
+        "pakistani_context": false,
+        "match_note": "J150 Prado, Chinese-market photo."
+      }
+    },
+    "sportage-awd": {
+      "name": "Kia Sportage AWD",
+      "primary": {
+        "direct_url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/KIA_SPORTAGE_%28NQ5%29_China.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:KIA_SPORTAGE_(NQ5)_China.jpg",
+        "author": "Dinkun Chen",
+        "license": "CC BY-SA 4.0",
+        "width": 6172,
+        "height": 3985,
+        "pakistani_context": false,
+        "match_note": "5th-gen Sportage NQ5, same generation as the 2024 Pakistani AWD (China)."
+      },
+      "fallback": {
+        "direct_url": "https://upload.wikimedia.org/wikipedia/commons/9/97/2023_Kia_Sportage_%28NQ5%29_in_White%2C_front_left.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:2023_Kia_Sportage_(NQ5)_in_White,_front_left.jpg",
+        "author": "Benespit",
+        "license": "CC BY-SA 4.0",
+        "width": 2400,
+        "height": 1579,
+        "pakistani_context": false,
+        "match_note": "NQ5 Sportage in white, front-left (UK/EU spec)."
+      }
+    },
+    "tucson-fwd": {
+      "name": "Hyundai Tucson FWD",
+      "primary": {
+        "direct_url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/HYUNDAI_TUCSON_%28NX4%29_China.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:HYUNDAI_TUCSON_(NX4)_China.jpg",
+        "author": "Dinkun Chen",
+        "license": "CC BY-SA 4.0",
+        "width": 6846,
+        "height": 3707,
+        "pakistani_context": false,
+        "match_note": "4th-gen Tucson NX4, same generation as the 2023 Pakistani Tucson FWD (China)."
+      },
+      "fallback": {
+        "direct_url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Hyundai_Tucson_%28NX4%29_1X7A0424.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Hyundai_Tucson_(NX4)_1X7A0424.jpg",
+        "author": "Alexander Migl",
+        "license": "CC BY-SA 4.0",
+        "width": 4222,
+        "height": 2303,
+        "pakistani_context": false,
+        "match_note": "NX4 Tucson front three-quarter (Germany)."
+      }
+    },
+    "hiace-gl": {
+      "name": "Toyota Hiace GL",
+      "primary": {
+        "direct_url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Toyota_Hiace_GL_Grandia_2022.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Toyota_Hiace_GL_Grandia_2022.jpg",
+        "author": "Captainmorlypogi1959",
+        "license": "CC BY-SA 4.0",
+        "width": 5760,
+        "height": 4312,
+        "pakistani_context": false,
+        "match_note": "H300-series HiAce GL Grandia, the current HiAce shape (Philippines)."
+      },
+      "fallback": {
+        "direct_url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/2017-2020_Toyota_Hiace_Super_GL.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:2017-2020_Toyota_Hiace_Super_GL.jpg",
+        "author": "TTTNIS",
+        "license": "CC0 1.0 Universal (public domain dedication)",
+        "width": 4469,
+        "height": 2300,
+        "pakistani_context": false,
+        "match_note": "H200 HiAce Super GL, previous generation still common in Pakistan."
+      }
+    },
+    "every-van": {
+      "name": "Suzuki Every",
+      "primary": {
+        "direct_url": "https://upload.wikimedia.org/wikipedia/commons/1/13/Suzuki_EVERY_GA_%28DA64%29_front.JPG",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Suzuki_EVERY_GA_(DA64)_front.JPG",
+        "author": "Tokumeigakarinoaoshima",
+        "license": "CC0 1.0 Universal (public domain dedication)",
+        "width": 2560,
+        "height": 1920,
+        "pakistani_context": false,
+        "match_note": "DA64 Suzuki Every, the same van Pak Suzuki sells (Japan)."
+      },
+      "fallback": {
+        "direct_url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Suzuki_Every_Wagon_DA64_PZ_Special_Hi-Roof_4WD.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Suzuki_Every_Wagon_DA64_PZ_Special_Hi-Roof_4WD.jpg",
+        "author": "Ethan Llamas",
+        "license": "CC BY-SA 4.0",
+        "width": 3254,
+        "height": 2441,
+        "pakistani_context": false,
+        "match_note": "DA64 Every Wagon PZ Special hi-roof (Philippines)."
+      }
+    },
+    "bolan": {
+      "name": "Suzuki Bolan",
+      "primary": {
+        "direct_url": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Maruti_Omni_in_India.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Maruti_Omni_in_India.jpg",
+        "author": "John Tejas",
+        "license": "CC BY-SA 4.0",
+        "width": 8000,
+        "height": 6000,
+        "pakistani_context": false,
+        "match_note": "Suzuki Bolan is a rebadged Suzuki/Maruti Omni; this is a first-gen Omni (India)."
+      },
+      "fallback": {
+        "direct_url": "https://upload.wikimedia.org/wikipedia/commons/0/09/1st_Gen_Maruti_Omni.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:1st_Gen_Maruti_Omni.jpg",
+        "author": "Aditya Oberai",
+        "license": "CC BY-SA 4.0",
+        "width": 4640,
+        "height": 3480,
+        "pakistani_context": false,
+        "match_note": "Another first-gen Maruti Omni (Bolan equivalent), rear three-quarter."
+      }
+    },
+    "honda-cd70": {
+      "name": "Honda CD 70",
+      "primary": {
+        "direct_url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Honda_cd_70.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Honda_cd_70.jpg",
+        "author": "Danish47",
+        "license": "CC BY-SA 3.0",
+        "width": 1600,
+        "height": 1200,
+        "pakistani_context": true,
+        "match_note": "Honda CD 70 photographed in Pakistan — exact model, local context."
+      },
+      "fallback": {
+        "direct_url": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Honda_70_2025.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Honda_70_2025.jpg",
+        "author": "Syed Ali Naqvi 11",
+        "license": "CC0 1.0 Universal (public domain dedication)",
+        "width": 1280,
+        "height": 720,
+        "pakistani_context": true,
+        "match_note": "Honda CD 70 (2025) in Pakistan, side view."
+      }
+    },
+    "yamaha-ybr125": {
+      "name": "Yamaha YBR 125",
+      "primary": {
+        "direct_url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Yamaha_YBR_125_ED_modelo_2012_%2801%29.JPG",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Yamaha_YBR_125_ED_modelo_2012_(01).JPG",
+        "author": "Codi1980",
+        "license": "CC BY-SA 3.0",
+        "width": 3296,
+        "height": 2472,
+        "pakistani_context": false,
+        "match_note": "Yamaha YBR 125 ED, same bike/body as the Pakistani YBR 125 (Latin America)."
+      },
+      "fallback": {
+        "direct_url": "https://upload.wikimedia.org/wikipedia/commons/6/62/Yamaha_YBR_125_Full_modelo_2011.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Yamaha_YBR_125_Full_modelo_2011.jpg",
+        "author": "Gabriel79",
+        "license": "CC BY-SA 3.0",
+        "width": 3296,
+        "height": 2472,
+        "pakistani_context": false,
+        "match_note": "Yamaha YBR 125 Full, 2011, another angle of the same model."
+      }
+    }
+  }
+}
