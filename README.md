@@ -47,10 +47,31 @@ npx vercel --prod # production deployment
 | `js/vehicles.js` | Fleet catalogue — the single source of vehicle data |
 | `js/photo-credits.js` | Generated photo attribution data |
 | `js/art.js` | Responsive photo markup (and SVG fallback art) |
-| `js/app.js` | Catalogue filtering, modals, contact links and booking handoff |
+| `js/app.js` | Filters, shortlist, compare, quiz, modals, theme and booking handoff |
 | `assets/vehicles/` | Optimised 480w/960w WebP vehicle photos |
+| `assets/fonts/` | Self-hosted Fraunces and Manrope webfonts |
+| `assets/og-cover.jpg` | 1200×630 social preview image |
 | `favicon.svg` | Site icon |
-| `robots.txt` | Crawler rules |
+| `sitemap.xml` | Sitemap for search engines |
+| `robots.txt` | Crawler rules and sitemap location |
+
+## Visitor features
+
+Everything runs in the browser — there is still no backend or build step.
+
+- **Shortlist & compare** — save vehicles with the heart icon, then compare up
+  to four side by side or send the shortlist to WhatsApp.
+- **Find my ride** — a three-question quiz ranks the fleet by budget, group size
+  and use case.
+- **Budget slider, search and sorting** — filter the catalogue instantly.
+- **Shareable vehicle links** — `#vehicle/<id>` opens that vehicle, and the
+  share button uses the native share sheet or copies the link.
+- **Photo lightbox, print/PDF quote and dark mode.**
+- **No inflated claims:** no fake ratings, testimonials or tracking scripts.
+
+Favourites and the theme preference are kept in `localStorage` under
+`kdr:favourites` and `kdr:theme`. Nothing is sent anywhere until the visitor
+taps a WhatsApp link.
 
 ## How bookings work
 
@@ -129,8 +150,10 @@ use, and keep the attribution data.
 
 ## Notes
 
-- No cookies, analytics or tracking scripts are included. Favourites are stored
-  in the visitor's browser with `localStorage`.
+- No cookies, analytics or tracking scripts are included. Favourites and the
+  colour theme are stored in the visitor's browser with `localStorage`.
+- The JSON-LD block in `index.html` mirrors the fleet and FAQ for search
+  engines. Update its prices if you change them in `js/vehicles.js`.
 - Money is whole PKR. Deposit is typically one month's rent and refundable.
 - Fuel, tolls and challans are the renter's responsibility.
 - The site is fully static, so it can also be hosted on GitHub Pages, Netlify,

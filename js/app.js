@@ -1,4 +1,4 @@
-/* Karachi Drive Rentals — catalogue, filters and booking flow. */
+/* Karachi Drive Rentals — catalogue, filters, shortlist, compare, quiz and booking flow. */
 (function () {
   "use strict";
 
@@ -9,6 +9,8 @@
     email: "hello@karachidriverentals.pk",
   };
   const WHATSAPP = `https://wa.me/${CONTACT.whatsapp}`;
+  const FAV_KEY = "kdr:favourites";
+  const THEME_KEY = "kdr:theme";
 
   const $ = (selector, scope = document) => scope.querySelector(selector);
   const $$ = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
@@ -88,9 +90,12 @@
     };
   };
 
+  const prefersReducedMotion = () =>
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   const readFavourites = () => {
     try {
-      return new Set(JSON.parse(localStorage.getItem("kdr:favourites") || "[]"));
+      return new Set(JSON.parse(localStorage.getItem(FAV_KEY) || "[]"));
     } catch {
       return new Set();
     }
@@ -98,7 +103,7 @@
 
   const saveFavourites = (set) => {
     try {
-      localStorage.setItem("kdr:favourites", JSON.stringify([...set]));
+      localStorage.setItem(FAV_KEY, JSON.stringify([...set]));
     } catch {
       /* storage unavailable — favourites stay in memory */
     }
@@ -109,15 +114,18 @@
   // -------------------------------------------------------------------------
 
   const catalogue = Array.isArray(window.VEHICLES) ? window.VEHICLES : [];
+  const maxRate = catalogue.reduce((max, vehicle) => Math.max(max, vehicle.monthlyRate), 400000);
   const state = {
     vehicles: catalogue.map((vehicle) => ({ status: "Available", ...vehicle })),
     category: "All",
     search: "",
     sort: "featured",
+    budgetMax: maxRate,
     favourites: readFavourites(),
     prefill: { start: "", area: "" },
     detailsVehicle: null,
     bookingVehicle: null,
+    lastBooking: null,
   };
 
   const els = {
@@ -128,11 +136,15 @@
     search: $("#fleet-search"),
     sort: $("#fleet-sort"),
     clear: $("#clear-filters"),
+    budgetRange: $("#budget-range"),
+    budgetValue: $("#budget-value"),
+    budgetReset: $("#budget-reset"),
     heroFeature: $("#hero-feature"),
     heroSearch: $("#hero-search"),
     searchCategory: $("#search-category"),
     searchDate: $("#search-date"),
     searchArea: $("#search-area"),
+    quizOpen: $("#quiz-open"),
     detailsModal: $("#details-modal"),
     bookingModal: $("#booking-modal"),
     detailsMedia: $("#details-media"),
@@ -144,6 +156,7 @@
     detailsPrice: $("#details-price"),
     detailsDeposit: $("#details-deposit"),
     detailsBook: $("#details-book"),
+    detailsShare: $("#details-share"),
     bookingFormView: $("#booking-form-view"),
     successView: $("#booking-success-view"),
     bookingForm: $("#booking-form"),
@@ -157,6 +170,34 @@
     successTicket: $("#success-ticket"),
     successName: $("#success-name"),
     successWhatsapp: $("#success-whatsapp"),
+    successPrint: $("#success-print"),
+    shortlistFab: $("#shortlist-fab"),
+    shortlistCount: $("#shortlist-count"),
+    shortlistModal: $("#shortlist-modal"),
+    shortlistList: $("#shortlist-list"),
+    shortlistLede: $("#shortlist-lede"),
+    shortlistCompare: $("#shortlist-compare"),
+    shortlistShare: $("#shortlist-share"),
+    shortlistClear: $("#shortlist-clear"),
+    compareModal: $("#compare-modal"),
+    compareTable: $("#compare-table"),
+    quizModal: $("#quiz-modal"),
+    quizForm: $("#quiz-form"),
+    quizQuestions: $("#quiz-questions"),
+    quizResults: $("#quiz-results"),
+    quizResultsLede: $("#quiz-results-lede"),
+    quizResultsList: $("#quiz-results-list"),
+    quizRestart: $("#quiz-restart"),
+    lightbox: $("#lightbox"),
+    lightboxImg: $("#lightbox-img"),
+    lightboxCaption: $("#lightbox-caption"),
+    mobileBar: $("#mobile-book-bar"),
+    mobileBarPrice: $("#mobile-bar-price"),
+    mobileBookLink: $("#mobile-book-link"),
+    printQuote: $("#print-quote"),
+    themeToggle: $("#theme-toggle"),
+    map: $("#city-map"),
+    mapReadout: $("#map-readout"),
     toastStack: $("#toast-stack"),
     header: $("#site-header"),
     nav: $("#main-nav"),
@@ -164,15 +205,30 @@
   };
 
   // -------------------------------------------------------------------------
-  // Rendering
+  // Catalogue rendering
   // -------------------------------------------------------------------------
+
+  const favouriteVehicles = () =>
+    [...state.favourites]
+      .map((id) => state.vehicles.find((vehicle) => vehicle.id === id))
+      .filter(Boolean);
 
   const visibleVehicles = () => {
     const needle = state.search.trim().toLowerCase();
     let list = state.vehicles.filter((vehicle) => {
       if (state.category !== "All" && vehicle.category !== state.category) return false;
+      if (vehicle.monthlyRate > state.budgetMax) return false;
       if (!needle) return true;
-      return [vehicle.name, vehicle.category, vehicle.year, vehicle.transmission, vehicle.fuel, ...(vehicle.features || [])]
+      return [
+        vehicle.name,
+        vehicle.shortName,
+        vehicle.category,
+        vehicle.year,
+        vehicle.transmission,
+        vehicle.fuel,
+        vehicle.description,
+        ...(vehicle.features || []),
+      ]
         .join(" ")
         .toLowerCase()
         .includes(needle);
@@ -270,6 +326,9 @@
       const badge = chip.querySelector("span");
       if (badge) badge.textContent = count;
     });
+
+    renderShortlist();
+    updateShortlistUI();
   };
 
   const renderHeroFeature = () => {
@@ -293,17 +352,270 @@
       </div>`;
   };
 
+  const setCategory = (category) => {
+    state.category = category;
+    els.chips.forEach((chip) =>
+      chip.classList.toggle("is-active", chip.dataset.category === category)
+    );
+  };
+
   // -------------------------------------------------------------------------
-  // Details modal
+  // Budget slider
+  // -------------------------------------------------------------------------
+
+  const updateBudgetUI = () => {
+    if (!els.budgetRange) return;
+    const min = Number(els.budgetRange.min) || 0;
+    const max = Number(els.budgetRange.max) || maxRate;
+    const atMax = state.budgetMax >= max;
+    const progress = max === min ? 100 : ((state.budgetMax - min) / (max - min)) * 100;
+
+    els.budgetRange.value = String(state.budgetMax);
+    els.budgetRange.style.setProperty("--budget-progress", `${Math.max(0, Math.min(100, progress))}%`);
+    els.budgetValue.textContent = atMax ? "Any budget" : `Up to ${pkr(state.budgetMax)}`;
+    els.budgetReset.hidden = atMax;
+  };
+
+  // -------------------------------------------------------------------------
+  // Shortlist + compare
+  // -------------------------------------------------------------------------
+
+  const updateShortlistUI = () => {
+    const list = favouriteVehicles();
+    if (els.shortlistCount) els.shortlistCount.textContent = list.length;
+    if (els.shortlistFab) els.shortlistFab.classList.toggle("is-visible", list.length > 0);
+    if (els.shortlistLede) {
+      els.shortlistLede.textContent = list.length
+        ? `${list.length} saved ${list.length === 1 ? "vehicle" : "vehicles"}. Compare them side by side or send the shortlist to us on WhatsApp.`
+        : "Tap the heart on any vehicle to save it here, then compare your favourites side by side.";
+    }
+    if (els.shortlistCompare) els.shortlistCompare.disabled = list.length < 2;
+    if (els.shortlistShare) els.shortlistShare.disabled = list.length === 0;
+    if (els.shortlistClear) els.shortlistClear.disabled = list.length === 0;
+  };
+
+  const renderShortlist = () => {
+    if (!els.shortlistList) return;
+    const list = favouriteVehicles();
+
+    if (!list.length) {
+      els.shortlistList.innerHTML = `
+        <div class="shortlist-empty">
+          ${icon("heart")}
+          <p>No saved vehicles yet. Tap the heart on a card to build your shortlist.</p>
+        </div>`;
+      return;
+    }
+
+    els.shortlistList.innerHTML = list
+      .map(
+        (vehicle) => `
+        <div class="shortlist-item" data-id="${escapeHtml(vehicle.id)}">
+          <button class="shortlist-thumb" type="button" data-shortlist-action="details" aria-label="View ${escapeHtml(vehicle.name)}">
+            ${window.vehicleArt(vehicle, { sizes: "80px", loading: "lazy" })}
+          </button>
+          <div>
+            <p class="item-cat">${escapeHtml(vehicle.category)}</p>
+            <h3>${escapeHtml(vehicle.name)}</h3>
+            <p class="item-price">${pkr(vehicle.monthlyRate)} / month · ${pkr(vehicle.deposit)} deposit</p>
+          </div>
+          <div class="shortlist-item-actions">
+            <button class="btn btn-primary" type="button" data-shortlist-action="book">Book</button>
+            <button class="icon-btn icon-btn--danger" type="button" data-shortlist-action="remove" aria-label="Remove ${escapeHtml(vehicle.name)} from shortlist">${icon("trash")}</button>
+          </div>
+        </div>`
+      )
+      .join("");
+  };
+
+  const removeFavourite = (vehicle) => {
+    state.favourites.delete(vehicle.id);
+    saveFavourites(state.favourites);
+    renderFleet();
+    showToast(`${vehicle.shortName} removed from your shortlist.`);
+  };
+
+  const offerCompare = () => {
+    const list = favouriteVehicles().slice(0, 4);
+    if (list.length < 2) {
+      showToast("Save at least two vehicles to compare them.", "error");
+      return;
+    }
+
+    const bestRate = Math.min(...list.map((vehicle) => vehicle.monthlyRate));
+    const rows = [
+      ["Monthly rate", (vehicle) => `<strong>${pkr(vehicle.monthlyRate)}</strong> <small>/ month</small>`],
+      ["Deposit", (vehicle) => pkr(vehicle.deposit)],
+      ["Category", (vehicle) => escapeHtml(vehicle.category)],
+      ["Seats", (vehicle) => seatLabel(vehicle)],
+      ["Gearbox", (vehicle) => escapeHtml(vehicle.transmission)],
+      ["Fuel", (vehicle) => escapeHtml(vehicle.fuel)],
+      ["Comfort", (vehicle) => (isBike(vehicle) ? "Helmet included" : "Air-conditioned")],
+      ["Standout features", (vehicle) => escapeHtml((vehicle.features || []).slice(0, 3).join(" · "))],
+      ["Model year", (vehicle) => String(vehicle.year)],
+    ];
+
+    els.compareTable.innerHTML = `
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th scope="col">Vehicle</th>
+            ${list
+              .map(
+                (vehicle) => `
+              <th scope="col">
+                <div class="compare-vehicle">
+                  ${window.vehicleArt(vehicle, { sizes: "180px", loading: "lazy" })}
+                  <strong>${escapeHtml(vehicle.name)}</strong>
+                  <small>${escapeHtml(vehicle.category)} · ${seatLabel(vehicle)}</small>
+                  ${vehicle.monthlyRate === bestRate ? '<span class="compare-best">Lowest rate</span>' : ""}
+                </div>
+              </th>`
+              )
+              .join("")}
+          </tr>
+        </thead>
+        <tbody>
+          ${rows
+            .map(
+              ([label, render]) => `
+            <tr>
+              <th scope="row">${label}</th>
+              ${list.map((vehicle) => `<td>${render(vehicle)}</td>`).join("")}
+            </tr>`
+            )
+            .join("")}
+        </tbody>
+        <tfoot>
+          <tr>
+            <th scope="row">Reserve</th>
+            ${list
+              .map(
+                (vehicle) => `
+              <td>
+                <button class="btn btn-primary" type="button" data-compare-book="${escapeHtml(vehicle.id)}" ${vehicle.status === "Maintenance" ? "disabled" : ""}>Book</button>
+                <button class="link-details" type="button" data-compare-details="${escapeHtml(vehicle.id)}">Details</button>
+              </td>`
+              )
+              .join("")}
+          </tr>
+        </tfoot>
+      </table>`;
+
+    if (list.length < favouriteVehicles().length) {
+      showToast("Showing the first four saved vehicles in the comparison.");
+    }
+    openDialog(els.compareModal);
+  };
+
+  const openShortlist = () => {
+    renderShortlist();
+    updateShortlistUI();
+    openDialog(els.shortlistModal);
+  };
+
+  const shareShortlist = () => {
+    const list = favouriteVehicles();
+    if (!list.length) return;
+    const lines = [
+      "Salam! I'd like to check availability for these Karachi Drive rentals:",
+      "",
+      ...list.map((vehicle) => `• ${vehicle.name} — ${pkr(vehicle.monthlyRate)}/month`),
+      "",
+      "Could you share availability and delivery options?",
+    ];
+    window.open(`${WHATSAPP}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener");
+  };
+
+  // -------------------------------------------------------------------------
+  // Dialogs
   // -------------------------------------------------------------------------
 
   const openDialog = (dialog) => {
     if (!dialog || dialog.open) return;
     dialog.showModal();
     document.body.classList.add("modal-open");
-    const shell = dialog.querySelector(".modal-shell");
+    const shell = dialog.querySelector(".modal-shell, .drawer-shell");
     if (shell) shell.scrollTop = 0;
   };
+
+  // -------------------------------------------------------------------------
+  // Shareable vehicle links
+  // -------------------------------------------------------------------------
+
+  const vehicleUrl = (vehicle) => `${location.href.split("#")[0]}#vehicle/${vehicle.id}`;
+
+  const setVehicleHash = (vehicle) => {
+    try {
+      history.replaceState(null, "", `#vehicle/${encodeURIComponent(vehicle.id)}`);
+    } catch {
+      /* history unavailable */
+    }
+  };
+
+  const clearVehicleHash = () => {
+    if (!location.hash.startsWith("#vehicle/")) return;
+    try {
+      history.replaceState(null, "", location.pathname + location.search);
+    } catch {
+      /* history unavailable */
+    }
+  };
+
+  const openVehicleFromHash = () => {
+    const match = /^#vehicle\/([A-Za-z0-9_-]+)$/.exec(location.hash);
+    if (!match) return;
+    const vehicle = state.vehicles.find((item) => item.id === match[1]);
+    if (vehicle) openDetails(vehicle);
+  };
+
+  const copyText = async (text) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      /* fall through to the legacy path */
+    }
+    const helper = document.createElement("textarea");
+    helper.value = text;
+    helper.setAttribute("readonly", "");
+    helper.style.position = "fixed";
+    helper.style.opacity = "0";
+    document.body.appendChild(helper);
+    helper.select();
+    let copied = false;
+    try {
+      copied = document.execCommand("copy");
+    } catch {
+      copied = false;
+    }
+    helper.remove();
+    return copied;
+  };
+
+  const shareVehicle = async (vehicle) => {
+    if (!vehicle) return;
+    const url = vehicleUrl(vehicle);
+    const data = {
+      title: `${vehicle.name} — Karachi Drive Rentals`,
+      text: `${vehicle.name} from ${pkr(vehicle.monthlyRate)}/month on Karachi Drive Rentals.`,
+      url,
+    };
+    if (navigator.share) {
+      try {
+        await navigator.share(data);
+        return;
+      } catch (error) {
+        if (error && error.name === "AbortError") return;
+      }
+    }
+    const copied = await copyText(url);
+    showToast(copied ? "Vehicle link copied — share it anywhere." : `Share this link: ${url}`);
+  };
+
+  // -------------------------------------------------------------------------
+  // Details modal
+  // -------------------------------------------------------------------------
 
   const openDetails = (vehicle) => {
     if (!vehicle) return;
@@ -317,7 +629,9 @@
       window.vehicleArt(vehicle, {
         loading: "eager",
         sizes: "(max-width: 900px) 100vw, 45vw",
-      }) + creditHtml;
+      }) +
+      creditHtml +
+      `<button class="media-zoom" type="button" data-zoom aria-label="View larger photo of ${escapeHtml(vehicle.name)}">${icon("zoom")}</button>`;
     els.detailsCategory.textContent = `${vehicle.category} · ${vehicle.year}`;
     els.detailsTitle.textContent = vehicle.name;
     els.detailsDesc.textContent = vehicle.description;
@@ -341,7 +655,147 @@
       vehicle.status === "Maintenance"
         ? "Currently in maintenance"
         : `Reserve this vehicle ${icon("arrow")}`;
+    els.detailsShare.disabled = false;
+    setVehicleHash(vehicle);
     openDialog(els.detailsModal);
+  };
+
+  const openLightbox = (vehicle) => {
+    if (!vehicle || !els.lightbox) return;
+    const version = vehicle.photoVersion ? `?v=${encodeURIComponent(vehicle.photoVersion)}` : "";
+    els.lightboxImg.src = `assets/vehicles/960/${vehicle.id}.webp${version}`;
+    els.lightboxImg.alt = `${vehicle.name} — larger photo`;
+    els.lightboxCaption.textContent = `${vehicle.name} · ${vehicle.year} · ${pkr(vehicle.monthlyRate)}/month`;
+    openDialog(els.lightbox);
+  };
+
+  // -------------------------------------------------------------------------
+  // Find-my-ride quiz
+  // -------------------------------------------------------------------------
+
+  const budgetBand = (rate) => (rate <= 120000 ? "low" : rate <= 250000 ? "mid" : "high");
+
+  const quizReason = (vehicle, answers) => {
+    const reasons = [];
+    const band = budgetBand(vehicle.monthlyRate);
+    if (answers.budget === "any" || answers.budget === band) reasons.push("fits your budget");
+    if (answers.passengers === "solo" && vehicle.seats <= 2) reasons.push("easy for one rider");
+    if (answers.passengers === "family" && vehicle.seats >= 5) reasons.push("room for the family");
+    if (answers.passengers === "group" && vehicle.seats >= 7) reasons.push("seats the whole group");
+    if (answers.use === "commute" && ["Hatchback", "Motorbike"].includes(vehicle.category)) {
+      reasons.push("made for city traffic");
+    }
+    if (answers.use === "family" && ["SUV", "Van"].includes(vehicle.category)) {
+      reasons.push("family-friendly space");
+    }
+    if (answers.use === "business" && ["Sedan", "SUV"].includes(vehicle.category)) {
+      reasons.push("makes the right impression");
+    }
+    if (answers.use === "cargo" && vehicle.category === "Van") reasons.push("built for cargo runs");
+    if (answers.use === "travel" && vehicle.category === "SUV") reasons.push("comfortable on the highway");
+    return reasons.length
+      ? `A good fit because it ${reasons.join(", ")}.`
+      : "A balanced all-round choice for your month.";
+  };
+
+  const quizMatches = (answers) => {
+    const scored = state.vehicles
+      .filter((vehicle) => vehicle.status !== "Maintenance")
+      .map((vehicle) => {
+        let score = 0;
+        const band = budgetBand(vehicle.monthlyRate);
+
+        if (answers.budget === "any") score += 1;
+        else if (answers.budget === band) score += 4;
+        else if (answers.budget === "low" && band === "mid") score += 1;
+        else if (answers.budget === "mid" && band === "low") score += 1;
+        else if (answers.budget === "high" && band === "mid") score += 1;
+
+        if (answers.passengers === "solo") score += vehicle.seats <= 2 ? 3 : vehicle.seats <= 5 ? 1 : 0;
+        if (answers.passengers === "family") score += vehicle.seats >= 5 && vehicle.seats <= 7 ? 3 : 0;
+        if (answers.passengers === "group") score += vehicle.seats >= 7 ? 4 : 0;
+
+        const features = (vehicle.features || []).join(" ").toLowerCase();
+        switch (answers.use) {
+          case "commute":
+            if (["Hatchback", "Motorbike"].includes(vehicle.category)) score += 3;
+            if (vehicle.monthlyRate <= 120000) score += 2;
+            break;
+          case "family":
+            if (["SUV", "Van"].includes(vehicle.category)) score += 3;
+            if (vehicle.seats >= 5) score += 1;
+            break;
+          case "business":
+            if (["Sedan", "SUV"].includes(vehicle.category)) score += 3;
+            if (features.includes("leather")) score += 1;
+            break;
+          case "cargo":
+            if (vehicle.category === "Van") score += 4;
+            if (vehicle.seats >= 7) score += 1;
+            break;
+          case "travel":
+            if (vehicle.category === "SUV") score += 4;
+            if (features.includes("4x4")) score += 2;
+            break;
+          default:
+            break;
+        }
+
+        if (vehicle.popular) score += 0.5;
+        return { vehicle, score };
+      })
+      .sort((a, b) => b.score - a.score || a.vehicle.monthlyRate - b.vehicle.monthlyRate);
+
+    return scored.slice(0, 3);
+  };
+
+  const renderQuizResults = (answers) => {
+    const matches = quizMatches(answers);
+    if (!matches.length) return;
+
+    const budgetText = {
+      low: "a budget under Rs 120,000",
+      mid: "a budget of Rs 120k–250k",
+      high: "a premium budget",
+      any: "any budget",
+    }[answers.budget];
+    const passengerText = {
+      solo: "one or two riders",
+      family: "a family of three to five",
+      group: "a group of six or more",
+    }[answers.passengers];
+
+    els.quizResultsLede.textContent = `Based on ${budgetText}, ${passengerText} and your use case, these are the closest matches in the fleet.`;
+
+    els.quizResultsList.innerHTML = matches
+      .map(
+        ({ vehicle }) => `
+        <article class="quiz-result">
+          <div class="quiz-thumb">${window.vehicleArt(vehicle, { sizes: "120px", loading: "lazy" })}</div>
+          <div>
+            <p class="quiz-cat">${escapeHtml(vehicle.category)}</p>
+            <h3>${escapeHtml(vehicle.name)}</h3>
+            <p class="quiz-meta">${seatLabel(vehicle)} · ${escapeHtml(vehicle.transmission)} · ${escapeHtml(vehicle.fuel)}</p>
+            <p class="quiz-reason">${escapeHtml(quizReason(vehicle, answers))}</p>
+          </div>
+          <div class="quiz-result-side">
+            <span class="quiz-price">${pkr(vehicle.monthlyRate)}<small>/mo</small></span>
+            <button class="btn btn-primary" type="button" data-quiz-action="book" data-id="${escapeHtml(vehicle.id)}">Book</button>
+            <button class="btn btn-ghost" type="button" data-quiz-action="details" data-id="${escapeHtml(vehicle.id)}">Details</button>
+          </div>
+        </article>`
+      )
+      .join("");
+
+    els.quizQuestions.hidden = true;
+    els.quizResults.hidden = false;
+  };
+
+  const openQuiz = () => {
+    els.quizForm.reset();
+    els.quizQuestions.hidden = false;
+    els.quizResults.hidden = true;
+    openDialog(els.quizModal);
   };
 
   // -------------------------------------------------------------------------
@@ -461,6 +915,45 @@
     return lines.join("\n");
   };
 
+  const renderPrintQuote = (booking) => {
+    if (!els.printQuote || !booking) return;
+    els.printQuote.innerHTML = `
+      <header class="print-head">
+        <div>
+          <p class="print-brand">Karachi Drive Rentals</p>
+          <p class="print-tag">Monthly vehicle rental · Karachi</p>
+        </div>
+        <div class="print-meta">
+          <span>Quote date</span>
+          <strong>${fmtDate(new Date())}</strong>
+        </div>
+      </header>
+      <h1>Reservation quote</h1>
+      <p class="print-lede">Prepared for ${escapeHtml(booking.customer_name || "you")}. This is an estimate, not a confirmed booking — we confirm availability and final terms on WhatsApp.</p>
+      <table class="print-table">
+        <tbody>
+          <tr><th>Vehicle</th><td>${escapeHtml(booking.vehicle_name)} (${escapeHtml(booking.vehicle_registration)})</td></tr>
+          <tr><th>Category</th><td>${escapeHtml(booking.vehicle_category)}</td></tr>
+          <tr><th>Pickup</th><td>${fmtDate(booking.start_date)}</td></tr>
+          <tr><th>Return</th><td>${fmtDate(booking.end_date)}</td></tr>
+          <tr><th>Duration</th><td>${monthLabel(booking.months)}</td></tr>
+          <tr><th>Delivery area</th><td>${escapeHtml(booking.pickup_area)}</td></tr>
+          <tr><th>Contact</th><td>${escapeHtml(booking.phone || "")}</td></tr>
+        </tbody>
+      </table>
+      <table class="print-totals">
+        <tbody>
+          <tr><th>Rent · ${monthLabel(booking.months)}</th><td>${pkr(booking.rent)}</td></tr>
+          <tr><th>Refundable security deposit</th><td>${pkr(booking.deposit)}</td></tr>
+          <tr class="print-total"><th>Due at pickup</th><td>${pkr(booking.due_at_pickup)}</td></tr>
+        </tbody>
+      </table>
+      <footer class="print-foot">
+        <p>${CONTACT.phone} · ${CONTACT.email}</p>
+        <p>Rates in PKR. Deposit is refundable after return, minus challans or damage. Fuel is not included.</p>
+      </footer>`;
+  };
+
   const handleBookingSubmit = (event) => {
     event.preventDefault();
     setBookingError("");
@@ -491,17 +984,25 @@
     };
 
     const whatsappUrl = `${WHATSAPP}?text=${encodeURIComponent(bookingMessage(payload, figures))}`;
-
-    showSuccess({
+    const record = {
       customer_name: payload.customer_name,
       vehicle_name: figures.vehicle.name,
+      vehicle_registration: figures.vehicle.registration,
+      vehicle_category: figures.vehicle.category,
       start_date: toISO(figures.start),
       end_date: toISO(figures.end),
       months: figures.months,
+      rent: figures.rent,
+      deposit: figures.deposit,
       due_at_pickup: figures.due,
       pickup_area: payload.pickup_area,
+      phone: payload.phone,
       whatsapp_url: whatsappUrl,
-    });
+    };
+
+    state.lastBooking = record;
+    renderPrintQuote(record);
+    showSuccess(record);
     showToast("Reservation ready — send it on WhatsApp to confirm.");
 
     // Open WhatsApp with the details prefilled; the visitor still taps Send.
@@ -527,6 +1028,130 @@
   };
 
   // -------------------------------------------------------------------------
+  // Theme
+  // -------------------------------------------------------------------------
+
+  const applyTheme = (theme, persist = true) => {
+    document.documentElement.setAttribute("data-theme", theme);
+    if (persist) {
+      try {
+        localStorage.setItem(THEME_KEY, theme);
+      } catch {
+        /* storage unavailable */
+      }
+    }
+    if (els.themeToggle) {
+      const dark = theme === "dark";
+      els.themeToggle.setAttribute("aria-pressed", String(dark));
+      els.themeToggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+    }
+    const meta = document.getElementById("theme-color-meta");
+    if (meta) meta.setAttribute("content", theme === "dark" ? "#0b1a16" : "#fbf8f1");
+  };
+
+  const initTheme = () => {
+    const theme = document.documentElement.getAttribute("data-theme");
+    applyTheme(theme === "dark" ? "dark" : "light", false);
+  };
+
+  // -------------------------------------------------------------------------
+  // Mobile bar, reveal and counters
+  // -------------------------------------------------------------------------
+
+  const updateMobileBar = () => {
+    if (!els.mobileBar) return;
+    const show = window.innerWidth <= 900 && window.scrollY > 560;
+    els.mobileBar.classList.toggle("is-visible", show);
+    if ("inert" in els.mobileBar) els.mobileBar.inert = !show;
+  };
+
+  const animateStats = () => {
+    const targets = [
+      [document.getElementById("stat-count"), state.vehicles.length],
+      [document.getElementById("stat-categories"), new Set(state.vehicles.map((v) => v.category)).size],
+    ].filter(([element]) => Boolean(element));
+
+    if (prefersReducedMotion()) {
+      targets.forEach(([element, value]) => {
+        element.textContent = value;
+      });
+      return;
+    }
+
+    targets.forEach(([element, value]) => {
+      const start = performance.now();
+      const duration = 900;
+      const tick = (now) => {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        element.textContent = Math.round(value * eased);
+        if (progress < 1) requestAnimationFrame(tick);
+      };
+      element.textContent = "0";
+      requestAnimationFrame(tick);
+    });
+  };
+
+  const initReveal = () => {
+    const targets = $$(
+      ".section-head, .step-card, .why-copy, .why-cards, .coverage-panel, .faq-item, .cta-panel"
+    );
+    if (!targets.length) return;
+
+    if (prefersReducedMotion() || !("IntersectionObserver" in window)) {
+      targets.forEach((element) => element.classList.add("reveal", "is-visible"));
+      return;
+    }
+
+    targets.forEach((element, index) => {
+      element.classList.add("reveal");
+      element.style.setProperty("--reveal-delay", `${Math.min(index * 40, 240)}ms`);
+    });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -40px" }
+    );
+
+    targets.forEach((element) => observer.observe(element));
+  };
+
+  // -------------------------------------------------------------------------
+  // Coverage map
+  // -------------------------------------------------------------------------
+
+  const initMap = () => {
+    if (!els.map || !els.mapReadout) return;
+    const activate = (zone) => {
+      $$(".map-zone", els.map).forEach((item) => item.classList.toggle("is-active", item === zone));
+      const name = zone.dataset.zone || "This area";
+      els.mapReadout.innerHTML =
+        zone.dataset.fee === "free"
+          ? `<strong>${escapeHtml(name)}</strong> is a core zone — delivery and pickup are free.`
+          : `<strong>${escapeHtml(name)}</strong> is an extended zone — a small delivery fee applies, confirmed before you pay.`;
+    };
+
+    els.map.addEventListener("click", (event) => {
+      const zone = event.target.closest(".map-zone");
+      if (zone) activate(zone);
+    });
+
+    els.map.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      const zone = event.target.closest(".map-zone");
+      if (!zone) return;
+      event.preventDefault();
+      activate(zone);
+    });
+  };
+
+  // -------------------------------------------------------------------------
   // Events
   // -------------------------------------------------------------------------
 
@@ -540,14 +1165,13 @@
 
       if (action === "fav") {
         if (state.favourites.has(vehicle.id)) {
-          state.favourites.delete(vehicle.id);
-          showToast(`${vehicle.shortName} removed from your shortlist.`);
+          removeFavourite(vehicle);
         } else {
           state.favourites.add(vehicle.id);
+          saveFavourites(state.favourites);
+          renderFleet();
           showToast(`${vehicle.shortName} saved to your shortlist.`);
         }
-        saveFavourites(state.favourites);
-        renderFleet();
         return;
       }
       if (action === "book") {
@@ -559,8 +1183,7 @@
 
     els.chips.forEach((chip) => {
       chip.addEventListener("click", () => {
-        state.category = chip.dataset.category;
-        els.chips.forEach((item) => item.classList.toggle("is-active", item === chip));
+        setCategory(chip.dataset.category);
         renderFleet();
       });
     });
@@ -578,22 +1201,34 @@
       renderFleet();
     });
 
+    els.budgetRange.addEventListener("input", () => {
+      state.budgetMax = Number(els.budgetRange.value);
+      updateBudgetUI();
+      renderFleet();
+    });
+
+    els.budgetReset.addEventListener("click", () => {
+      state.budgetMax = maxRate;
+      updateBudgetUI();
+      renderFleet();
+    });
+
     els.clear.addEventListener("click", () => {
-      state.category = "All";
+      setCategory("All");
       state.search = "";
+      state.budgetMax = maxRate;
+      state.sort = "featured";
       els.search.value = "";
-      els.chips.forEach((chip) => chip.classList.toggle("is-active", chip.dataset.category === "All"));
+      els.sort.value = "featured";
+      updateBudgetUI();
       renderFleet();
     });
 
     els.heroSearch.addEventListener("submit", (event) => {
       event.preventDefault();
-      state.category = els.searchCategory.value;
+      setCategory(els.searchCategory.value);
       state.search = "";
       els.search.value = "";
-      els.chips.forEach((chip) =>
-        chip.classList.toggle("is-active", chip.dataset.category === state.category)
-      );
       state.prefill = {
         start: els.searchDate.value || "",
         area: els.searchArea.value || "",
@@ -607,12 +1242,9 @@
 
     $$("[data-quick-filter]").forEach((link) => {
       link.addEventListener("click", () => {
-        state.category = link.dataset.quickFilter;
+        setCategory(link.dataset.quickFilter);
         state.search = "";
         els.search.value = "";
-        els.chips.forEach((chip) =>
-          chip.classList.toggle("is-active", chip.dataset.category === state.category)
-        );
         renderFleet();
       });
     });
@@ -625,6 +1257,120 @@
       const vehicle = state.detailsVehicle;
       els.detailsModal.close();
       if (vehicle) setTimeout(() => openBooking(vehicle), 60);
+    });
+
+    els.detailsShare.addEventListener("click", () => shareVehicle(state.detailsVehicle));
+
+    els.detailsMedia.addEventListener("click", (event) => {
+      if (event.target.closest("a")) return;
+      if (
+        event.target.closest("[data-zoom]") ||
+        event.target.closest(".vehicle-photo") ||
+        event.target === els.detailsMedia
+      ) {
+        openLightbox(state.detailsVehicle);
+      }
+    });
+
+    els.successPrint?.addEventListener("click", () => {
+      if (!state.lastBooking) return;
+      renderPrintQuote(state.lastBooking);
+      window.print();
+    });
+
+    els.shortlistFab?.addEventListener("click", openShortlist);
+
+    els.shortlistList?.addEventListener("click", (event) => {
+      const item = event.target.closest(".shortlist-item");
+      if (!item) return;
+      const vehicle = state.vehicles.find((entry) => entry.id === item.dataset.id);
+      if (!vehicle) return;
+      const action = event.target.closest("[data-shortlist-action]")?.dataset.shortlistAction;
+
+      if (action === "remove") {
+        removeFavourite(vehicle);
+        return;
+      }
+      if (action === "book") {
+        els.shortlistModal.close();
+        setTimeout(() => openBooking(vehicle), 60);
+        return;
+      }
+      if (action === "details") {
+        els.shortlistModal.close();
+        setTimeout(() => openDetails(vehicle), 60);
+      }
+    });
+
+    els.shortlistCompare?.addEventListener("click", () => {
+      if (favouriteVehicles().length < 2) {
+        showToast("Save at least two vehicles to compare them.", "error");
+        return;
+      }
+      els.shortlistModal.close();
+      setTimeout(offerCompare, 80);
+    });
+
+    els.shortlistShare?.addEventListener("click", shareShortlist);
+
+    els.shortlistClear?.addEventListener("click", () => {
+      if (!favouriteVehicles().length) return;
+      state.favourites.clear();
+      saveFavourites(state.favourites);
+      renderFleet();
+      showToast("Shortlist cleared.");
+    });
+
+    els.compareTable?.addEventListener("click", (event) => {
+      const bookButton = event.target.closest("[data-compare-book]");
+      const detailsButton = event.target.closest("[data-compare-details]");
+      const id = bookButton?.dataset.compareBook || detailsButton?.dataset.compareDetails;
+      if (!id) return;
+      const vehicle = state.vehicles.find((item) => item.id === id);
+      if (!vehicle) return;
+      els.compareModal.close();
+      if (bookButton) {
+        setTimeout(() => openBooking(vehicle), 60);
+      } else {
+        setTimeout(() => openDetails(vehicle), 60);
+      }
+    });
+
+    els.quizOpen?.addEventListener("click", openQuiz);
+
+    els.quizForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!els.quizForm.checkValidity()) {
+        els.quizForm.reportValidity();
+        return;
+      }
+      const answers = Object.fromEntries(new FormData(els.quizForm).entries());
+      renderQuizResults(answers);
+    });
+
+    els.quizRestart?.addEventListener("click", () => {
+      els.quizForm.reset();
+      els.quizQuestions.hidden = false;
+      els.quizResults.hidden = true;
+      els.quizForm.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    els.quizResultsList?.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-quiz-action]");
+      if (!button) return;
+      const vehicle = state.vehicles.find((item) => item.id === button.dataset.id);
+      if (!vehicle) return;
+      els.quizModal.close();
+      if (button.dataset.quizAction === "book") {
+        setTimeout(() => openBooking(vehicle), 60);
+      } else {
+        setTimeout(() => openDetails(vehicle), 60);
+      }
+    });
+
+    els.themeToggle?.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      applyTheme(current === "dark" ? "light" : "dark");
     });
 
     $$(".modal").forEach((dialog) => {
@@ -640,6 +1386,9 @@
         button.addEventListener("click", () => dialog.close());
       });
     });
+
+    els.detailsModal.addEventListener("close", clearVehicleHash);
+    window.addEventListener("hashchange", openVehicleFromHash);
 
     // Mobile navigation
     const closeNav = () => {
@@ -676,11 +1425,15 @@
       });
     });
 
-    window.addEventListener(
-      "scroll",
-      () => els.header.classList.toggle("is-scrolled", window.scrollY > 8),
-      { passive: true }
-    );
+    const onScroll = () => {
+      els.header.classList.toggle("is-scrolled", window.scrollY > 8);
+      updateMobileBar();
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", updateMobileBar);
+
+    initMap();
   };
 
   // -------------------------------------------------------------------------
@@ -716,6 +1469,8 @@
       return;
     }
 
+    initTheme();
+
     const year = $("#year");
     if (year) year.textContent = new Date().getFullYear();
 
@@ -724,10 +1479,31 @@
     els.searchDate.value = tomorrowIso;
     els.bookStart.min = toISO(new Date());
 
+    if (els.budgetRange) {
+      els.budgetRange.max = String(maxRate);
+      els.budgetRange.value = String(maxRate);
+    }
+    state.budgetMax = maxRate;
+    updateBudgetUI();
+
     applyContact();
+
+    if (els.mobileBookLink) {
+      const message = "Salam! I'd like to book a monthly rental in Karachi. Could you help me choose a vehicle?";
+      els.mobileBookLink.href = `${WHATSAPP}?text=${encodeURIComponent(message)}`;
+    }
+    if (els.mobileBarPrice) {
+      const cheapest = Math.min(...state.vehicles.map((vehicle) => vehicle.monthlyRate));
+      els.mobileBarPrice.textContent = `From ${pkr(cheapest)}`;
+    }
+
     renderHeroFeature();
     renderFleet();
     bind();
+    initReveal();
+    animateStats();
+    updateMobileBar();
+    openVehicleFromHash();
   };
 
   if (document.readyState === "loading") {

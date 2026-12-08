@@ -75,7 +75,7 @@ window.VEHICLES = [
     "accent": "#c0392b",
     "popular": true,
     "features": ["AGS automatic", "Air conditioning", "Power windows", "Reverse camera", "Excellent fuel economy"],
-    "description": "The city champion. Small, light on fuel and effortless in traffic — our most-booked monthly hatchback."
+    "description": "The city champion. Small, light on fuel and effortless in traffic — a neat fit for daily commutes and quick errands."
   },
   {
     "id": "cultus-vxl",

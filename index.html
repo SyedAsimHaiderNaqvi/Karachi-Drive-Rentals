@@ -5,8 +5,797 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Karachi Drive Rentals — Monthly Cars, SUVs, Vans & Bikes</title>
   <meta name="description" content="Monthly car, SUV, van and motorbike rentals in Karachi. Flat monthly rates, refundable deposit and doorstep delivery across the city." />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#fbf8f1" id="theme-color-meta" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="canonical" href="https://karachidriverentals.pk/" />
+
+  <!-- Social previews -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Karachi Drive Rentals" />
+  <meta property="og:title" content="Karachi Drive Rentals — Monthly Cars, SUVs, Vans & Bikes" />
+  <meta property="og:description" content="A ride for the month, without the commitment. Flat monthly rates, refundable deposit and doorstep delivery across Karachi." />
+  <meta property="og:url" content="https://karachidriverentals.pk/" />
+  <meta property="og:image" content="https://karachidriverentals.pk/assets/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Karachi Drive Rentals — a ride for the month, without the commitment." />
+  <meta property="og:locale" content="en_PK" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Karachi Drive Rentals — Monthly Cars, SUVs, Vans & Bikes" />
+  <meta name="twitter:description" content="A ride for the month, without the commitment. Flat monthly rates and doorstep delivery across Karachi." />
+  <meta name="twitter:image" content="https://karachidriverentals.pk/assets/og-cover.jpg" />
+
+  <link rel="preload" href="assets/fonts/manrope-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/fraunces-latin-var.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="css/styles.css" />
+
+  <!-- Set the theme before paint so there is no flash of the wrong palette. -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("kdr:theme");
+        var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (error) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+
+  <!-- Structured data for search engines. Keep fleet names, rates and FAQ copy
+       in sync with js/vehicles.js and the FAQ section below. -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "AutoRental",
+      "@id": "https://karachidriverentals.pk/#business",
+      "name": "Karachi Drive Rentals",
+      "url": "https://karachidriverentals.pk/",
+      "image": "https://karachidriverentals.pk/assets/og-cover.jpg",
+      "logo": "https://karachidriverentals.pk/favicon.svg",
+      "telephone": "+92 300 0000000",
+      "email": "hello@karachidriverentals.pk",
+      "priceRange": "Rs 25,000 – Rs 400,000 per month",
+      "currenciesAccepted": "PKR",
+      "paymentAccepted": "Cash, Bank transfer",
+      "description": "Monthly car, SUV, van and motorbike rentals in Karachi with flat monthly rates, a refundable deposit and doorstep delivery.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Karachi",
+        "addressRegion": "Sindh",
+        "addressCountry": "PK"
+      },
+      "areaServed": [
+        "Clifton",
+        "DHA",
+        "Gulshan-e-Iqbal",
+        "PECHS",
+        "Saddar",
+        "Jinnah Airport",
+        "North Nazimabad",
+        "Gulistan-e-Johar",
+        "Malir",
+        "Korangi",
+        "Bahria Town",
+        "Port Qasim"
+      ],
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ],
+          "opens": "09:00",
+          "closes": "21:00"
+        }
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Monthly rental fleet",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Product",
+              "name": "Toyota Corolla Altis 1.6"
+            },
+            "price": 190000,
+            "priceCurrency": "PKR",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": 190000,
+              "priceCurrency": "PKR",
+              "unitCode": "MON"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Product",
+              "name": "Toyota Yaris 1.5 AT"
+            },
+            "price": 165000,
+            "priceCurrency": "PKR",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": 165000,
+              "priceCurrency": "PKR",
+              "unitCode": "MON"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Product",
+              "name": "Honda Civic Oriel 1.8"
+            },
+            "price": 220000,
+            "priceCurrency": "PKR",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": 220000,
+              "priceCurrency": "PKR",
+              "unitCode": "MON"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Product",
+              "name": "Suzuki Alto VXL AGS"
+            },
+            "price": 105000,
+            "priceCurrency": "PKR",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": 105000,
+              "priceCurrency": "PKR",
+              "unitCode": "MON"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Product",
+              "name": "Suzuki Cultus VXL AGS"
+            },
+            "price": 115000,
+            "priceCurrency": "PKR",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": 115000,
+              "priceCurrency": "PKR",
+              "unitCode": "MON"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Product",
+              "name": "Toyota Fortuner Legender"
+            },
+            "price": 340000,
+            "priceCurrency": "PKR",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": 340000,
+              "priceCurrency": "PKR",
+              "unitCode": "MON"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Product",
+              "name": "Toyota Land Cruiser Prado TX"
+            },
+            "price": 400000,
+            "priceCurrency": "PKR",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": 400000,
+              "priceCurrency": "PKR",
+              "unitCode": "MON"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Product",
+              "name": "Kia Sportage AWD"
+            },
+            "price": 260000,
+            "priceCurrency": "PKR",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": 260000,
+              "priceCurrency": "PKR",
+              "unitCode": "MON"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Product",
+              "name": "Hyundai Tucson FWD"
+            },
+            "price": 245000,
+            "priceCurrency": "PKR",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": 245000,
+              "priceCurrency": "PKR",
+              "unitCode": "MON"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Product",
+              "name": "Toyota Hiace GL"
+            },
+            "price": 210000,
+            "priceCurrency": "PKR",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": 210000,
+              "priceCurrency": "PKR",
+              "unitCode": "MON"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Product",
+              "name": "Suzuki Every"
+            },
+            "price": 98000,
+            "priceCurrency": "PKR",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": 98000,
+              "priceCurrency": "PKR",
+              "unitCode": "MON"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Product",
+              "name": "Suzuki Bolan"
+            },
+            "price": 85000,
+            "priceCurrency": "PKR",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": 85000,
+              "priceCurrency": "PKR",
+              "unitCode": "MON"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Product",
+              "name": "Honda CD 70"
+            },
+            "price": 25000,
+            "priceCurrency": "PKR",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": 25000,
+              "priceCurrency": "PKR",
+              "unitCode": "MON"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Product",
+              "name": "Yamaha YBR 125"
+            },
+            "price": 32000,
+            "priceCurrency": "PKR",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": 32000,
+              "priceCurrency": "PKR",
+              "unitCode": "MON"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://karachidriverentals.pk/#website",
+      "url": "https://karachidriverentals.pk/",
+      "name": "Karachi Drive Rentals",
+      "inLanguage": "en-PK",
+      "publisher": {
+        "@id": "https://karachidriverentals.pk/#business"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://karachidriverentals.pk/#fleet",
+      "name": "Monthly rental fleet",
+      "numberOfItems": 14,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "Product",
+            "name": "Toyota Corolla Altis 1.6",
+            "category": "Sedan",
+            "description": "The dependable choice for Karachi commutes and family trips. Comfortable, fuel-efficient and easy to park in tight Saddar side streets.",
+            "image": "https://karachidriverentals.pk/assets/vehicles/960/corolla-altis.webp",
+            "url": "https://karachidriverentals.pk/#vehicle/corolla-altis",
+            "brand": {
+              "@type": "Brand",
+              "name": "Toyota"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": 190000,
+              "priceCurrency": "PKR",
+              "availability": "https://schema.org/InStock",
+              "url": "https://karachidriverentals.pk/#vehicle/corolla-altis",
+                    "priceSpecification": {
+                "@type": "UnitPriceSpecification",
+                "price": 190000,
+                "priceCurrency": "PKR",
+                "unitCode": "MON"
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "Product",
+            "name": "Toyota Yaris 1.5 AT",
+            "category": "Sedan",
+            "description": "A smooth automatic sedan that balances running costs and comfort. A popular pick for month-long corporate assignments.",
+            "image": "https://karachidriverentals.pk/assets/vehicles/960/toyota-yaris.webp",
+            "url": "https://karachidriverentals.pk/#vehicle/toyota-yaris",
+            "brand": {
+              "@type": "Brand",
+              "name": "Toyota"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": 165000,
+              "priceCurrency": "PKR",
+              "availability": "https://schema.org/InStock",
+              "url": "https://karachidriverentals.pk/#vehicle/toyota-yaris",
+                    "priceSpecification": {
+                "@type": "UnitPriceSpecification",
+                "price": 165000,
+                "priceCurrency": "PKR",
+                "unitCode": "MON"
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "Product",
+            "name": "Honda Civic Oriel 1.8",
+            "category": "Sedan",
+            "description": "Executive styling with a comfortable cabin. Ideal when you need to make the right impression at meetings across Clifton and DHA.",
+            "image": "https://karachidriverentals.pk/assets/vehicles/960/honda-civic.webp",
+            "url": "https://karachidriverentals.pk/#vehicle/honda-civic",
+            "brand": {
+              "@type": "Brand",
+              "name": "Honda"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": 220000,
+              "priceCurrency": "PKR",
+              "availability": "https://schema.org/InStock",
+              "url": "https://karachidriverentals.pk/#vehicle/honda-civic",
+                    "priceSpecification": {
+                "@type": "UnitPriceSpecification",
+                "price": 220000,
+                "priceCurrency": "PKR",
+                "unitCode": "MON"
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "Product",
+            "name": "Suzuki Alto VXL AGS",
+            "category": "Hatchback",
+            "description": "The city champion. Small, light on fuel and effortless in traffic — a neat fit for daily commutes and quick errands.",
+            "image": "https://karachidriverentals.pk/assets/vehicles/960/alto-vxl.webp",
+            "url": "https://karachidriverentals.pk/#vehicle/alto-vxl",
+            "brand": {
+              "@type": "Brand",
+              "name": "Suzuki"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": 105000,
+              "priceCurrency": "PKR",
+              "availability": "https://schema.org/InStock",
+              "url": "https://karachidriverentals.pk/#vehicle/alto-vxl",
+                    "priceSpecification": {
+                "@type": "UnitPriceSpecification",
+                "price": 105000,
+                "priceCurrency": "PKR",
+                "unitCode": "MON"
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "Product",
+            "name": "Suzuki Cultus VXL AGS",
+            "category": "Hatchback",
+            "description": "A little more room than the Alto without losing city manners. Great for small families and ride-hailing professionals.",
+            "image": "https://karachidriverentals.pk/assets/vehicles/960/cultus-vxl.webp",
+            "url": "https://karachidriverentals.pk/#vehicle/cultus-vxl",
+            "brand": {
+              "@type": "Brand",
+              "name": "Suzuki"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": 115000,
+              "priceCurrency": "PKR",
+              "availability": "https://schema.org/InStock",
+              "url": "https://karachidriverentals.pk/#vehicle/cultus-vxl",
+                    "priceSpecification": {
+                "@type": "UnitPriceSpecification",
+                "price": 115000,
+                "priceCurrency": "PKR",
+                "unitCode": "MON"
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "Product",
+            "name": "Toyota Fortuner Legender",
+            "category": "SUV",
+            "description": "Commanding presence and genuine highway muscle. Perfect for northern trips, site visits and VIP airport transfers.",
+            "image": "https://karachidriverentals.pk/assets/vehicles/960/fortuner-legender.webp",
+            "url": "https://karachidriverentals.pk/#vehicle/fortuner-legender",
+            "brand": {
+              "@type": "Brand",
+              "name": "Toyota"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": 340000,
+              "priceCurrency": "PKR",
+              "availability": "https://schema.org/InStock",
+              "url": "https://karachidriverentals.pk/#vehicle/fortuner-legender",
+                    "priceSpecification": {
+                "@type": "UnitPriceSpecification",
+                "price": 340000,
+                "priceCurrency": "PKR",
+                "unitCode": "MON"
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "item": {
+            "@type": "Product",
+            "name": "Toyota Land Cruiser Prado TX",
+            "category": "SUV",
+            "description": "Flagship comfort for long-term executive use. A quiet, planted ride whether you are in the city or on the Makran Coastal Highway.",
+            "image": "https://karachidriverentals.pk/assets/vehicles/960/prado-tx.webp",
+            "url": "https://karachidriverentals.pk/#vehicle/prado-tx",
+            "brand": {
+              "@type": "Brand",
+              "name": "Toyota"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": 400000,
+              "priceCurrency": "PKR",
+              "availability": "https://schema.org/InStock",
+              "url": "https://karachidriverentals.pk/#vehicle/prado-tx",
+                    "priceSpecification": {
+                "@type": "UnitPriceSpecification",
+                "price": 400000,
+                "priceCurrency": "PKR",
+                "unitCode": "MON"
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "item": {
+            "@type": "Product",
+            "name": "Kia Sportage AWD",
+            "category": "SUV",
+            "description": "A modern crossover with all the tech. Balanced size, excellent visibility and a cabin that stays cool in Karachi summers.",
+            "image": "https://karachidriverentals.pk/assets/vehicles/960/sportage-awd.webp",
+            "url": "https://karachidriverentals.pk/#vehicle/sportage-awd",
+            "brand": {
+              "@type": "Brand",
+              "name": "Kia"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": 260000,
+              "priceCurrency": "PKR",
+              "availability": "https://schema.org/InStock",
+              "url": "https://karachidriverentals.pk/#vehicle/sportage-awd",
+                    "priceSpecification": {
+                "@type": "UnitPriceSpecification",
+                "price": 260000,
+                "priceCurrency": "PKR",
+                "unitCode": "MON"
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "item": {
+            "@type": "Product",
+            "name": "Hyundai Tucson FWD",
+            "category": "SUV",
+            "description": "Comfortable, quiet and practical. A strong monthly option for families who want SUV space without the fuel bill of a 4x4.",
+            "image": "https://karachidriverentals.pk/assets/vehicles/960/tucson-fwd.webp",
+            "url": "https://karachidriverentals.pk/#vehicle/tucson-fwd",
+            "brand": {
+              "@type": "Brand",
+              "name": "Hyundai"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": 245000,
+              "priceCurrency": "PKR",
+              "availability": "https://schema.org/InStock",
+              "url": "https://karachidriverentals.pk/#vehicle/tucson-fwd",
+                    "priceSpecification": {
+                "@type": "UnitPriceSpecification",
+                "price": 245000,
+                "priceCurrency": "PKR",
+                "unitCode": "MON"
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "item": {
+            "@type": "Product",
+            "name": "Toyota Hiace GL",
+            "category": "Van",
+            "description": "The workhorse for staff transport, weddings and group airport runs. Reliable, spacious and available with a professional driver.",
+            "image": "https://karachidriverentals.pk/assets/vehicles/960/hiace-gl.webp",
+            "url": "https://karachidriverentals.pk/#vehicle/hiace-gl",
+            "brand": {
+              "@type": "Brand",
+              "name": "Toyota"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": 210000,
+              "priceCurrency": "PKR",
+              "availability": "https://schema.org/InStock",
+              "url": "https://karachidriverentals.pk/#vehicle/hiace-gl",
+                    "priceSpecification": {
+                "@type": "UnitPriceSpecification",
+                "price": 210000,
+                "priceCurrency": "PKR",
+                "unitCode": "MON"
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "item": {
+            "@type": "Product",
+            "name": "Suzuki Every",
+            "category": "Van",
+            "description": "A compact van that fits where larger vehicles cannot. Ideal for small delivery teams and neighbourhood errands.",
+            "image": "https://karachidriverentals.pk/assets/vehicles/960/every-van.webp",
+            "url": "https://karachidriverentals.pk/#vehicle/every-van",
+            "brand": {
+              "@type": "Brand",
+              "name": "Suzuki"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": 98000,
+              "priceCurrency": "PKR",
+              "availability": "https://schema.org/InStock",
+              "url": "https://karachidriverentals.pk/#vehicle/every-van",
+                    "priceSpecification": {
+                "@type": "UnitPriceSpecification",
+                "price": 98000,
+                "priceCurrency": "PKR",
+                "unitCode": "MON"
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "item": {
+            "@type": "Product",
+            "name": "Suzuki Bolan",
+            "category": "Van",
+            "description": "No-frills, honest transport for tight monthly budgets. A dependable choice for shop stock runs and family errands.",
+            "image": "https://karachidriverentals.pk/assets/vehicles/960/bolan.webp",
+            "url": "https://karachidriverentals.pk/#vehicle/bolan",
+            "brand": {
+              "@type": "Brand",
+              "name": "Suzuki"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": 85000,
+              "priceCurrency": "PKR",
+              "availability": "https://schema.org/InStock",
+              "url": "https://karachidriverentals.pk/#vehicle/bolan",
+                    "priceSpecification": {
+                "@type": "UnitPriceSpecification",
+                "price": 85000,
+                "priceCurrency": "PKR",
+                "unitCode": "MON"
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "item": {
+            "@type": "Product",
+            "name": "Honda CD 70",
+            "category": "Motorbike",
+            "description": "The most economical way to get around Karachi. Comes with a helmet and a phone mount for delivery and daily commutes.",
+            "image": "https://karachidriverentals.pk/assets/vehicles/960/honda-cd70.webp",
+            "url": "https://karachidriverentals.pk/#vehicle/honda-cd70",
+            "brand": {
+              "@type": "Brand",
+              "name": "Honda"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": 25000,
+              "priceCurrency": "PKR",
+              "availability": "https://schema.org/InStock",
+              "url": "https://karachidriverentals.pk/#vehicle/honda-cd70",
+                    "priceSpecification": {
+                "@type": "UnitPriceSpecification",
+                "price": 25000,
+                "priceCurrency": "PKR",
+                "unitCode": "MON"
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "item": {
+            "@type": "Product",
+            "name": "Yamaha YBR 125",
+            "category": "Motorbike",
+            "description": "A bit more power for longer commutes and two-up riding. Nimble through traffic and easy on fuel.",
+            "image": "https://karachidriverentals.pk/assets/vehicles/960/yamaha-ybr125.webp",
+            "url": "https://karachidriverentals.pk/#vehicle/yamaha-ybr125",
+            "brand": {
+              "@type": "Brand",
+              "name": "Yamaha"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": 32000,
+              "priceCurrency": "PKR",
+              "availability": "https://schema.org/InStock",
+              "url": "https://karachidriverentals.pk/#vehicle/yamaha-ybr125",
+                    "priceSpecification": {
+                "@type": "UnitPriceSpecification",
+                "price": 32000,
+                "priceCurrency": "PKR",
+                "unitCode": "MON"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://karachidriverentals.pk/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is the security deposit refundable?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The deposit is one month's rent and is returned within 3 working days of the vehicle being returned in the same condition, minus any traffic challans or damage."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I self-drive or do you provide a driver?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Both. Self-drive needs a valid Pakistani licence and CNIC. A professional driver is available for sedans, SUVs and vans for an additional monthly fee."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What documents do I need?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A copy of your CNIC, a valid Pakistani driving licence (motorcycle licence for bikes) for self-drive, and one reference contact. Corporate rentals can be booked on company letterhead."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is fuel included in the monthly rate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The vehicle is delivered with a full tank and should be returned full. Fuel, tolls and traffic challans are the renter's responsibility."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I extend my rental mid-month?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, subject to availability. Message us at least three days before your end date and we will extend the booking at the same monthly rate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens in an accident or breakdown?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Call our support line (9 am – 9 pm, seven days a week). We arrange a replacement vehicle and handle the insurance process. Please do not authorise repairs yourself."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
 </head>
 <body>
   <!-- Icon sprite -->
@@ -32,6 +821,15 @@
     <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 17h14M6.5 17 5 12l2-5h10l2 5-1.5 5M7 17v2M17 17v2M9 7l-1 5h8l-1-5"/></symbol>
     <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.9 5.8L20 10.7l-5.2 3.8L16 21l-4-3.6L8 21l1.2-6.5L4 10.7l6.1-1.9L12 3z"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/></symbol>
+    <symbol id="i-compare" viewBox="0 0 24 24"><path d="M4 5h6v14H4zM14 5h6v14h-6z"/><path d="M7 9h0M17 15h0"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/><path d="M18 12h.01"/></symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2z"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h10M18 18h2"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></symbol>
   </svg>
 
   <a class="skip-link" href="#fleet">Skip to the fleet</a>
@@ -64,6 +862,10 @@
       </nav>
 
       <div class="header-actions">
+        <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle dark mode">
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+        </button>
         <a class="btn btn-ghost header-book" href="#fleet">Book a vehicle</a>
         <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
           <svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg>
@@ -118,10 +920,16 @@
                 <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
               </button>
             </form>
-            <p class="hero-note">
-              <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
-              No credit card needed · Free delivery in our core Karachi zones
-            </p>
+            <div class="hero-helper">
+              <p class="hero-note">
+                <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
+                No credit card needed · Free delivery in our core Karachi zones
+              </p>
+              <button class="hero-quiz" id="quiz-open" type="button">
+                <svg class="icon" aria-hidden="true"><use href="#i-compass"></use></svg>
+                Not sure? Find my ride
+              </button>
+            </div>
           </div>
 
           <div class="hero-stage" aria-hidden="true">
@@ -191,6 +999,13 @@
               <svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg>
             </label>
           </div>
+        </div>
+
+        <div class="budget-filter">
+          <span class="budget-label"><svg class="icon" aria-hidden="true"><use href="#i-sliders"></use></svg> Monthly budget</span>
+          <input type="range" id="budget-range" min="25000" max="400000" step="5000" value="400000" aria-label="Maximum monthly budget" />
+          <output class="budget-value" id="budget-value" for="budget-range">Any budget</output>
+          <button class="budget-reset" id="budget-reset" type="button" hidden>Reset</button>
         </div>
 
         <div class="fleet-grid" id="fleet-grid" aria-live="polite"></div>
@@ -301,18 +1116,97 @@
               </a>
             </div>
           </div>
-          <div class="area-columns">
-            <div>
-              <h4>Core zones · free</h4>
-              <ul class="area-list">
-                <li>Clifton</li><li>DHA Phases 1–8</li><li>Gulshan-e-Iqbal</li><li>PECHS</li><li>Saddar</li><li>Jinnah Airport</li>
-              </ul>
-            </div>
-            <div>
-              <h4>Extended zones · small fee</h4>
-              <ul class="area-list area-list--muted">
-                <li>North Nazimabad</li><li>Gulistan-e-Johar</li><li>Malir</li><li>Korangi</li><li>Bahria Town</li><li>Port Qasim</li>
-              </ul>
+          <div class="coverage-visual">
+            <figure class="map-frame">
+              <svg class="city-map" id="city-map" viewBox="0 0 520 420" role="group" aria-labelledby="city-map-title city-map-desc">
+                <title id="city-map-title">Illustrative Karachi delivery coverage map</title>
+                <desc id="city-map-desc">Core zones include Clifton, DHA, Gulshan-e-Iqbal, PECHS, Saddar and the airport. Extended zones carry a small delivery fee. Select a zone for details.</desc>
+                <defs>
+                  <linearGradient id="map-land-grad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#174a40"/>
+                    <stop offset="1" stop-color="#0c3029"/>
+                  </linearGradient>
+                  <linearGradient id="map-sea-grad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#0a2722"/>
+                    <stop offset="1" stop-color="#061b17"/>
+                  </linearGradient>
+                </defs>
+                <rect class="map-land" width="520" height="420" rx="18" fill="url(#map-land-grad)"/>
+                <path class="map-sea" d="M0 285C46 300 66 326 96 352c34 30 72 48 118 68H0Z" fill="url(#map-sea-grad)"/>
+                <path class="map-coast" d="M0 285C46 300 66 326 96 352c34 30 72 48 118 68" fill="none"/>
+                <g class="map-roads" fill="none">
+                  <path d="M14 214C118 196 212 182 316 124S470 74 514 58"/>
+                  <path d="M164 34c20 78 46 174 88 374"/>
+                  <path d="M62 336c104-30 218-30 444-4"/>
+                  <path d="M300 48c14 84 62 154 168 274"/>
+                </g>
+                <g class="map-zone is-fee" data-zone="Bahria Town" data-fee="fee" tabindex="0" role="button" aria-label="Bahria Town, extended zone, small fee">
+                  <ellipse class="zone-shape" cx="290" cy="56" rx="78" ry="30"/>
+                  <text x="290" y="59" text-anchor="middle">Bahria Town</text>
+                </g>
+                <g class="map-zone is-fee" data-zone="North Nazimabad" data-fee="fee" tabindex="0" role="button" aria-label="North Nazimabad, extended zone, small fee">
+                  <ellipse class="zone-shape" cx="205" cy="136" rx="62" ry="36"/>
+                  <text x="205" y="135" text-anchor="middle">North<tspan x="205" dy="11">Nazimabad</tspan></text>
+                </g>
+                <g class="map-zone" data-zone="Gulshan-e-Iqbal" data-fee="free" tabindex="0" role="button" aria-label="Gulshan-e-Iqbal, core zone, free delivery">
+                  <ellipse class="zone-shape" cx="320" cy="150" rx="66" ry="42"/>
+                  <text x="320" y="149" text-anchor="middle">Gulshan-e<tspan x="320" dy="11">Iqbal</tspan></text>
+                </g>
+                <g class="map-zone is-fee" data-zone="Gulistan-e-Johar" data-fee="fee" tabindex="0" role="button" aria-label="Gulistan-e-Johar, extended zone, small fee">
+                  <ellipse class="zone-shape" cx="432" cy="145" rx="62" ry="40"/>
+                  <text x="432" y="144" text-anchor="middle">Gulistan-e<tspan x="432" dy="11">Johar</tspan></text>
+                </g>
+                <g class="map-zone" data-zone="Jinnah Airport" data-fee="free" tabindex="0" role="button" aria-label="Jinnah Airport, core zone, free delivery">
+                  <ellipse class="zone-shape" cx="382" cy="242" rx="46" ry="30"/>
+                  <text x="382" y="245" text-anchor="middle">Airport</text>
+                </g>
+                <g class="map-zone" data-zone="PECHS" data-fee="free" tabindex="0" role="button" aria-label="PECHS, core zone, free delivery">
+                  <ellipse class="zone-shape" cx="238" cy="248" rx="52" ry="34"/>
+                  <text x="238" y="251" text-anchor="middle">PECHS</text>
+                </g>
+                <g class="map-zone" data-zone="Saddar" data-fee="free" tabindex="0" role="button" aria-label="Saddar, core zone, free delivery">
+                  <ellipse class="zone-shape" cx="156" cy="235" rx="42" ry="28"/>
+                  <text x="156" y="238" text-anchor="middle">Saddar</text>
+                </g>
+                <g class="map-zone" data-zone="Clifton" data-fee="free" tabindex="0" role="button" aria-label="Clifton, core zone, free delivery">
+                  <ellipse class="zone-shape" cx="172" cy="315" rx="52" ry="33"/>
+                  <text x="172" y="318" text-anchor="middle">Clifton</text>
+                </g>
+                <g class="map-zone" data-zone="DHA Phases 1-8" data-fee="free" tabindex="0" role="button" aria-label="DHA Phases 1 to 8, core zone, free delivery">
+                  <ellipse class="zone-shape" cx="82" cy="355" rx="54" ry="32"/>
+                  <text x="82" y="358" text-anchor="middle">DHA</text>
+                </g>
+                <g class="map-zone is-fee" data-zone="Malir" data-fee="fee" tabindex="0" role="button" aria-label="Malir, extended zone, small fee">
+                  <ellipse class="zone-shape" cx="438" cy="285" rx="58" ry="36"/>
+                  <text x="438" y="288" text-anchor="middle">Malir</text>
+                </g>
+                <g class="map-zone is-fee" data-zone="Korangi" data-fee="fee" tabindex="0" role="button" aria-label="Korangi, extended zone, small fee">
+                  <ellipse class="zone-shape" cx="372" cy="350" rx="58" ry="34"/>
+                  <text x="372" y="353" text-anchor="middle">Korangi</text>
+                </g>
+                <g class="map-zone is-fee" data-zone="Port Qasim" data-fee="fee" tabindex="0" role="button" aria-label="Port Qasim, extended zone, small fee">
+                  <ellipse class="zone-shape" cx="466" cy="378" rx="46" ry="26"/>
+                  <text x="466" y="381" text-anchor="middle">Port Qasim</text>
+                </g>
+                <text class="map-sea-label" x="46" y="402">Arabian Sea</text>
+              </svg>
+              <figcaption class="map-readout" id="map-readout">
+                <strong>Tap a zone</strong> to see delivery terms. Core zones are free; extended zones carry a small fee.
+              </figcaption>
+            </figure>
+            <div class="area-columns">
+              <div>
+                <h4>Core zones · free</h4>
+                <ul class="area-list">
+                  <li>Clifton</li><li>DHA Phases 1–8</li><li>Gulshan-e-Iqbal</li><li>PECHS</li><li>Saddar</li><li>Jinnah Airport</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Extended zones · small fee</h4>
+                <ul class="area-list area-list--muted">
+                  <li>North Nazimabad</li><li>Gulistan-e-Johar</li><li>Malir</li><li>Korangi</li><li>Bahria Town</li><li>Port Qasim</li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>
@@ -441,7 +1335,10 @@
               <span class="price-main" id="details-price">Rs 0</span>
               <span class="price-sub">per month · refundable deposit <span id="details-deposit">Rs 0</span></span>
             </div>
-            <button class="btn btn-primary" id="details-book">Reserve this vehicle <svg class="icon"><use href="#i-arrow"></use></svg></button>
+            <div class="detail-cta">
+              <button class="btn btn-primary" id="details-book">Reserve this vehicle <svg class="icon"><use href="#i-arrow"></use></svg></button>
+              <button class="btn btn-ghost" id="details-share" type="button"><svg class="icon"><use href="#i-share"></use></svg> Share</button>
+            </div>
           </div>
           <p class="detail-note"><svg class="icon"><use href="#i-shield"></use></svg> Includes servicing, insurance and roadside support.</p>
         </div>
@@ -548,6 +1445,7 @@
           <div class="success-ticket" id="success-ticket"></div>
           <div class="success-actions">
             <a class="btn btn-primary" id="success-whatsapp" href="https://wa.me/923000000000" target="_blank" rel="noopener">Send on WhatsApp <svg class="icon"><use href="#i-arrow"></use></svg></a>
+            <button class="btn btn-ghost" id="success-print" type="button"><svg class="icon"><use href="#i-print"></use></svg> Print quote</button>
             <button class="btn btn-ghost" data-close>Book another vehicle</button>
           </div>
           <p class="success-fine"><svg class="icon"><use href="#i-shield"></use></svg> No payment is taken online. We confirm every booking on WhatsApp.</p>
@@ -555,6 +1453,127 @@
       </div>
     </div>
   </dialog>
+
+  <!-- SHORTLIST DRAWER -->
+  <dialog class="modal drawer" id="shortlist-modal" aria-labelledby="shortlist-title">
+    <div class="drawer-shell">
+      <div class="drawer-head">
+        <div>
+          <p class="eyebrow eyebrow--dark">Saved for later</p>
+          <h2 id="shortlist-title">Your shortlist</h2>
+        </div>
+        <button class="modal-close drawer-close" data-close aria-label="Close shortlist"><svg class="icon"><use href="#i-x"></use></svg></button>
+      </div>
+      <p class="drawer-lede" id="shortlist-lede">Tap the heart on any vehicle to save it here, then compare your favourites side by side.</p>
+      <div class="shortlist-list" id="shortlist-list"></div>
+      <div class="drawer-actions">
+        <button class="btn btn-primary btn-block" id="shortlist-compare" type="button"><svg class="icon"><use href="#i-compare"></use></svg> Compare vehicles</button>
+        <button class="btn btn-ghost btn-block" id="shortlist-share" type="button"><svg class="icon"><use href="#i-share"></use></svg> Share on WhatsApp</button>
+        <button class="btn btn-ghost btn-block" id="shortlist-clear" type="button"><svg class="icon"><use href="#i-trash"></use></svg> Clear shortlist</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- COMPARE DIALOG -->
+  <dialog class="modal compare-modal" id="compare-modal" aria-labelledby="compare-title">
+    <div class="modal-shell modal-shell--wide compare-shell">
+      <button class="modal-close" data-close aria-label="Close comparison"><svg class="icon"><use href="#i-x"></use></svg></button>
+      <div class="compare-head">
+        <p class="eyebrow eyebrow--dark">Side by side</p>
+        <h2 id="compare-title">Compare your shortlist</h2>
+        <p>Monthly rate, deposit, space and gearbox at a glance. Up to four vehicles are shown.</p>
+      </div>
+      <div class="compare-scroll" id="compare-table"></div>
+    </div>
+  </dialog>
+
+  <!-- FIND MY RIDE QUIZ -->
+  <dialog class="modal quiz-modal" id="quiz-modal" aria-labelledby="quiz-title">
+    <div class="modal-shell quiz-shell">
+      <button class="modal-close" data-close aria-label="Close finder"><svg class="icon"><use href="#i-x"></use></svg></button>
+
+      <div id="quiz-questions">
+        <div class="quiz-head">
+          <p class="eyebrow eyebrow--dark">Help me choose</p>
+          <h2 id="quiz-title">Find the right ride</h2>
+          <p>Answer three quick questions and we'll rank the fleet for your month.</p>
+        </div>
+        <form class="quiz-form" id="quiz-form">
+          <fieldset class="quiz-step">
+            <legend><span>01</span> What's your monthly budget?</legend>
+            <div class="quiz-options">
+              <label class="quiz-option"><input type="radio" name="budget" value="low" required /><span><strong>Under Rs 120,000</strong><small>City runabouts and bikes</small></span></label>
+              <label class="quiz-option"><input type="radio" name="budget" value="mid" /><span><strong>Rs 120k – 250k</strong><small>Comfortable sedans and SUVs</small></span></label>
+              <label class="quiz-option"><input type="radio" name="budget" value="high" /><span><strong>Above Rs 250,000</strong><small>Premium and 4x4</small></span></label>
+              <label class="quiz-option"><input type="radio" name="budget" value="any" /><span><strong>No limit</strong><small>Show me the best fit</small></span></label>
+            </div>
+          </fieldset>
+          <fieldset class="quiz-step">
+            <legend><span>02</span> How many people are travelling?</legend>
+            <div class="quiz-options quiz-options--three">
+              <label class="quiz-option"><input type="radio" name="passengers" value="solo" required /><span><strong>Just me</strong><small>1–2 people</small></span></label>
+              <label class="quiz-option"><input type="radio" name="passengers" value="family" /><span><strong>Family</strong><small>3–5 people</small></span></label>
+              <label class="quiz-option"><input type="radio" name="passengers" value="group" /><span><strong>Group</strong><small>6 or more</small></span></label>
+            </div>
+          </fieldset>
+          <fieldset class="quiz-step">
+            <legend><span>03</span> What will you use it for?</legend>
+            <div class="quiz-options quiz-options--three">
+              <label class="quiz-option"><input type="radio" name="use" value="commute" required /><span><strong>City commute</strong><small>Daily traffic and errands</small></span></label>
+              <label class="quiz-option"><input type="radio" name="use" value="family" /><span><strong>Family life</strong><small>School runs and weekends</small></span></label>
+              <label class="quiz-option"><input type="radio" name="use" value="business" /><span><strong>Business</strong><small>Meetings and airport runs</small></span></label>
+              <label class="quiz-option"><input type="radio" name="use" value="cargo" /><span><strong>Cargo &amp; delivery</strong><small>Stock, parcels and tools</small></span></label>
+              <label class="quiz-option"><input type="radio" name="use" value="travel" /><span><strong>Road trips</strong><small>Highway and northern travel</small></span></label>
+            </div>
+          </fieldset>
+          <button class="btn btn-primary btn-block" type="submit">Show my matches <svg class="icon"><use href="#i-arrow"></use></svg></button>
+          <p class="form-note"><svg class="icon"><use href="#i-spark"></use></svg> Recommendations update instantly — no email required.</p>
+        </form>
+      </div>
+
+      <div id="quiz-results" hidden>
+        <div class="quiz-head">
+          <p class="eyebrow eyebrow--dark">Your matches</p>
+          <h2 id="quiz-results-title">Top picks for you</h2>
+          <p id="quiz-results-lede">These three vehicles best match your budget, space and use case.</p>
+        </div>
+        <div class="quiz-results" id="quiz-results-list"></div>
+        <div class="quiz-footer">
+          <button class="btn btn-ghost" id="quiz-restart" type="button">Start over</button>
+          <button class="btn btn-ghost" data-close type="button">Close</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- PHOTO LIGHTBOX -->
+  <dialog class="modal lightbox" id="lightbox" aria-label="Vehicle photo">
+    <div class="lightbox-shell">
+      <button class="modal-close lightbox-close" data-close aria-label="Close photo"><svg class="icon"><use href="#i-x"></use></svg></button>
+      <img id="lightbox-img" class="lightbox-img" width="960" height="600" alt="" />
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </dialog>
+
+  <!-- MOBILE BOOKING BAR -->
+  <div class="mobile-book-bar" id="mobile-book-bar" inert>
+    <div class="bar-copy">
+      <strong id="mobile-bar-price">From Rs 25,000</strong>
+      <span>per month · free core-zone delivery</span>
+    </div>
+    <a class="btn btn-primary" id="mobile-book-link" href="https://wa.me/923000000000" target="_blank" rel="noopener">
+      <svg class="icon" aria-hidden="true"><use href="#i-chat"></use></svg> Book
+    </a>
+  </div>
+
+  <button class="shortlist-fab" id="shortlist-fab" type="button" aria-haspopup="dialog" aria-controls="shortlist-modal">
+    <svg class="icon" aria-hidden="true"><use href="#i-heart"></use></svg>
+    <span>Shortlist</span>
+    <span class="shortlist-fab-count" id="shortlist-count">0</span>
+  </button>
+
+  <!-- PRINT QUOTE -->
+  <div class="print-quote" id="print-quote" aria-hidden="true"></div>
 
   <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="true"></div>
 
